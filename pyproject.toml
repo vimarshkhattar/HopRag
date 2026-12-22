@@ -1,0 +1,19 @@
+[project]
+name = "hoprag"
+version = "0.0.1"
+description = "GraphRAG for multi-hop question answering"
+requires-python = ">=3.14,<3.15"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --strict-markers"
+markers = [
+    "integration: requires Neo4j and/or Ollama to be running",
+]

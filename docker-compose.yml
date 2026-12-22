@@ -1,0 +1,35 @@
+# Neo4j only. Ollama deliberately runs natively on macOS, NOT here:
+# a containerised Ollama loses Metal GPU access, which on 18 GB RAM is the
+# difference between usable and unusable local inference.
+# Containers reach the host Ollama at http://host.docker.internal:11434
+
+services:
+  neo4j:
+    image: neo4j:5.26.35-community
+    container_name: hoprag-neo4j
+    ports:
+      - "7474:7474"   # HTTP browser UI
+      - "7687:7687"   # Bolt
+    environment:
+      NEO4J_AUTH: "neo4j/hopragdev"
+      NEO4J_PLUGINS: '["apoc"]'
+      # Sized for an 18 GB machine that also runs an 8B model natively.
+      # Ollama needs ~6 GB resident for qwen3:8b; leave it room.
+      NEO4J_server_memory_heap_initial__size: "1G"
+      NEO4J_server_memory_heap_max__size: "2G"
+      NEO4J_server_memory_pagecache_size: "1G"
+      NEO4J_apoc_export_file_enabled: "true"
+      NEO4J_apoc_import_file_enabled: "true"
+    volumes:
+      - ./neo4j/data:/data
+      - ./neo4j/logs:/logs
+    healthcheck:
+      # cypher-shell exits non-zero until the DB actually accepts queries,
+      # which is later than the port opening. Waiting on the port is a
+      # classic flaky-CI bug; wait on a real query instead.
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p hopragdev 'RETURN 1' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
