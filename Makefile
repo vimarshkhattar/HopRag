@@ -3,7 +3,7 @@ PY := ./.venv/bin/python
 PIP := ./.venv/bin/pip
 PYTEST := ./.venv/bin/pytest
 
-.PHONY: help install up down logs test test-unit health clean reset-db
+.PHONY: help install up down logs test test-unit health clean reset-db ingest eval
 
 help:
 	@echo "install   Install pinned deps into .venv"
@@ -13,6 +13,8 @@ help:
 	@echo "health    Check Neo4j + Ollama reachability"
 	@echo "test      Run all tests (needs Neo4j + Ollama up)"
 	@echo "test-unit Run only tests that need no services"
+	@echo "ingest    Build the HotpotQA corpus and load it into Neo4j"
+	@echo "eval      Run the baseline eval set -> results/*.csv"
 	@echo "reset-db  DESTRUCTIVE: wipe the Neo4j volume"
 
 install:
@@ -38,6 +40,12 @@ logs:
 
 health:
 	$(PY) -m hoprag.health
+
+ingest:
+	$(PY) scripts/ingest_baseline.py
+
+eval:
+	$(PY) scripts/run_eval.py
 
 test:
 	$(PYTEST)

@@ -6,6 +6,7 @@ connection pool, so creating one per query is a real performance bug.
 
 from __future__ import annotations
 
+import atexit
 from contextlib import contextmanager
 from functools import lru_cache
 from typing import Any, Iterator
@@ -50,3 +51,10 @@ def close_driver() -> None:
     if get_driver.cache_info().currsize:
         get_driver().close()
         get_driver.cache_clear()
+
+
+# Without this the driver is finalised by the garbage collector during
+# interpreter shutdown, when imports no longer resolve, and every script ends
+# with a spurious "Exception ignored ... ImportError: sys.meta_path is None".
+# Successful runs should not look like crashes.
+atexit.register(close_driver)

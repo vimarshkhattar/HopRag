@@ -1,8 +1,8 @@
 # Project status
 
 **Project:** HopRAG — GraphRAG for multi-hop QA
-**Current phase:** Phase 0 (Scaffolding) — ✅ **COMPLETE, all tests passing**
-**Last updated:** 2026-12-22
+**Current phase:** Phase 1 (Data + vector baseline) — ✅ **COMPLETE, baseline measured**
+**Last updated:** 2026-12-26 (Phase 1, corrected)
 
 ## Done
 
@@ -14,7 +14,55 @@
 - Phase 0 scaffolding written: docker-compose, Makefile, pinned deps, config/db/llm/schema/health
   modules, 9 tests.
 
-## Measured (2026-12-19)
+## Phase 1 baseline — MEASURED 2026-12-26 (corrected)
+
+Source: `results/baseline_20261226-071946.csv` (+ `.meta.json`). 150 HotpotQA validation
+questions, seed 42, k=5, `ann_overfetch=50`, qwen3:8b reasoning disabled,
+all-MiniLM-L6-v2. Corpus 1,491 chunks, fingerprint `79d6e030fbacbadb`.
+Wall clock 404.6s.
+
+| Split | n | EM | F1 | SF recall | median latency |
+| --- | --- | --- | --- | --- | --- |
+| **Overall** | 150 | **0.300** | **0.378** | **0.740** | 2.55s |
+| Bridge | 121 | 0.265 | 0.360 | 0.707 | 2.65s |
+| Comparison | 29 | 0.448 | 0.453 | 0.879 | 2.38s |
+
+### Supersedes the 2026-12-22 run — that baseline was contaminated
+
+The first baseline (EM 0.293 / F1 0.366 / SF 0.680) was measured with the HNSW
+index queried for exactly top-5. HNSW is **approximate**: at k=5 it explores too
+little of the graph and misses true nearest neighbours. 19 of 150 questions lost
+gold paragraphs that exact brute force finds. Over-fetching 50 candidates and
+truncating to 5 recovers them (ADR-0005).
+
+| Strategy | sf_recall | bridge | comparison | perfect | latency |
+| --- | --- | --- | --- | --- | --- |
+| ANN k=5 (old baseline) | 0.680 | 0.674 | 0.707 | 68/150 | 2.2ms |
+| **ANN over-fetch 50 → top5** | **0.740** | 0.707 | 0.879 | 79/150 | 2.7ms |
+| ANN over-fetch 200 → top5 | 0.740 | 0.707 | 0.879 | 79/150 | 2.7ms |
+| Exact brute force | 0.740 | 0.707 | 0.879 | 79/150 | 30.7ms |
+
+### Retrieval improved 6 points; end-to-end EM moved 0.7
+
+| Gold paragraphs retrieved | n (old → new) | EM (old → new) |
+| --- | --- | --- |
+| Both | 68 → 79 | 0.471 → 0.456 |
+| One of two | 68 → 64 | 0.176 → 0.141 |
+| Neither | 14 → 7 | 0.000 → 0.000 |
+
+`unknown` answers fell 56 → 47. Questions with zero gold context halved, 14 → 7.
+
+But **per-bucket EM fell slightly while overall EM rose**. The 11 questions
+promoted into the full-context bucket are disproportionately hard — they were
+hard to retrieve *and* are hard to answer — so they dilute the bucket average.
+
+This is the most important result of Phase 1: fixing retrieval by 6 points moved
+end-to-end EM by 0.7. For bridge questions the remaining gap is **not** purely a
+retrieval problem, which is the argument for Phase 7 (decomposition) rather than
+for better retrieval alone. Phase 5 should be expected to move sf_recall far more
+than it moves EM.
+
+## Phase 0 measurements (2026-12-19)
 
 | Check | Result |
 | --- | --- |
@@ -38,13 +86,26 @@ Phase 0 acceptance criteria met: all 9 tests pass, Neo4j and Ollama both exercis
 
 ## Known issues
 
+0. **Run-to-run retrieval drift, observed but NOT explained.** The 2026-12-22 and
+   2026-12-26 runs differed on 24/150 retrievals with identical seed and git SHA.
+   Could not be reproduced: re-ingesting rebuilds the HNSW graph and all strategies
+   returned 0/150 changed rows afterwards; embeddings are bitwise identical across
+   re-ingest. Nothing recorded which corpus each run saw, so it cannot be
+   reconstructed. Run metadata now records chunk count + corpus fingerprint, so a
+   recurrence is diagnosable. **Treat small sf_recall differences as possible noise
+   until a repeat run with matching fingerprints confirms otherwise.**
 1. **Neo4j driver DeprecationWarning** (30x): `asyncio.iscoroutinefunction` deprecated, slated
    for removal in Python 3.16. Harmless on 3.14. Will need a driver upgrade before 3.16.
 2. Homebrew's `python@3.15` is still first on PATH. The venv is immune, but bare `python3` in a
    terminal is the wrong interpreter. Always use `./.venv/bin/python`.
-3. The old `~/Desktop/My Projects/RAG Project` copy still exists, pending deletion. The project
-   is no longer backed up by iCloud (ADR-0004), so **pushing to a git remote is now the only
-   backup.**
+3. The project is no longer backed up by iCloud (ADR-0004), so **git is the only backup.**
+4. The venv's OpenSSL has no system CA store (`ssl.get_default_verify_paths().cafile` is None),
+   so stdlib `urllib` HTTPS fails. `hoprag/__init__.py` sets `SSL_CERT_FILE` from certifi to
+   compensate. requests/huggingface_hub were never affected, which is what made it a trap.
+   The driver DeprecationWarning is now filtered in `pyproject.toml` so it cannot bury a
+   real warning; it still blocks a Python 3.16 upgrade.
+5. Neo4j properties cannot store nested collections, so sentence offsets round-trip as two
+   parallel arrays (`sent_starts`/`sent_ends`) rather than a list of pairs.
 
 ## Open risks
 
@@ -58,4 +119,6 @@ Phase 0 acceptance criteria met: all 9 tests pass, Neo4j and Ollama both exercis
 
 ## Next
 
-Delete the stale Desktop copy, connect the git remote, then Phase 1 (data + vector baseline).
+Phase 2 — entity and relation extraction with LangChain structured output.
+Phase 2 is a **gate**: measure schema-validity rate on a hand-checked sample before
+building the graph on it.

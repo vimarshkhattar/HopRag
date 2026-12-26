@@ -1,0 +1,38 @@
+{
+  "run_name": "baseline",
+  "timestamp_utc": "20261226-065224",
+  "git_sha": "4f8929c",
+  "n_examples": 150,
+  "top_k": 5,
+  "llm_model": "qwen3:8b",
+  "llm_reasoning": false,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "hotpot_config": "distractor",
+  "hotpot_split": "validation",
+  "seed": 42,
+  "wall_clock_s": 408.0,
+  "summary": {
+    "overall": {
+      "n": 150,
+      "em": 0.2933,
+      "f1": 0.3655,
+      "sf_recall": 0.68,
+      "median_total_s": 2.595
+    },
+    "bridge": {
+      "n": 121,
+      "em": 0.2727,
+      "f1": 0.3622,
+      "sf_recall": 0.6736,
+      "median_total_s": 2.597
+    },
+    "comparison": {
+      "n": 29,
+      "em": 0.3793,
+      "f1": 0.3793,
+      "sf_recall": 0.7069,
+      "median_total_s": 2.492
+    }
+  },
+  "csv": "baseline_20261226-065224.csv"
+}

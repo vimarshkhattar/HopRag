@@ -64,5 +64,14 @@ class Chunk(BaseModel):
 
     chunk_id: str
     text: str
-    title: str | None = None
-    doc_id: str | None = None
+    title: str
+    # Character spans of the original HotpotQA sentences within `text`.
+    # Supporting facts are labelled (title, sent_id), so keeping offsets means
+    # sentence-level recall stays computable later without re-ingesting.
+    sentence_offsets: list[tuple[int, int]] = Field(default_factory=list)
+
+    def sentence(self, sent_id: int) -> str | None:
+        if 0 <= sent_id < len(self.sentence_offsets):
+            start, end = self.sentence_offsets[sent_id]
+            return self.text[start:end]
+        return None

@@ -34,6 +34,35 @@ This is a flagship portfolio project for SWE / backend / full-stack / AI interns
 to defend every technical decision in an interview without AI-generated explanations. Generating
 code Vimarsh has not reasoned through defeats the purpose.
 
+## Commands
+
+```
+make up       # start Neo4j, wait until it accepts queries
+make health   # what is / is not reachable
+make ingest   # build the HotpotQA corpus -> Neo4j   (~10s)
+make eval     # run the eval set -> results/*.csv     (~7 min @ 150q)
+make test     # full suite (needs Neo4j + Ollama)
+make test-unit# fast subset, no services
+```
+
+Always `./.venv/bin/python`, never bare `python3` — Homebrew's python@3.15 is first
+on PATH and violates langchain-neo4j's `<3.15` cap (ADR-0003).
+
+## Gotchas learned the hard way
+
+- **Never put this project in an iCloud-synced folder** (ADR-0004). Python 3.14's `site.py`
+  silently skips `.pth` files flagged `UF_HIDDEN`, which iCloud sets.
+- **Neo4j properties cannot hold nested collections.** Sentence offsets are stored as two
+  parallel arrays, not a list of pairs.
+- **qwen3 is a thinking model.** `reasoning=False` is set in config: measured 0.25s vs 6.17s
+  per call warm, identical answers. Reasoning traces would also wreck EM.
+- **The venv has no system CA store.** `hoprag/__init__.py` sets `SSL_CERT_FILE` from certifi.
+- **Neo4j's vector index is approximate.** Querying it for exactly top-k loses real recall
+  (0.680 vs 0.740 sf_recall). Always over-fetch and truncate — ADR-0005. `index.exact_search()`
+  is the slow oracle the fast path is tested against; never use it in the pipeline.
+- **Every eval run records a corpus fingerprint.** If two runs disagree, check the fingerprints
+  in `results/*.meta.json` before blaming the code.
+
 ## Stack
 
 | Layer | Choice | Confined to |
