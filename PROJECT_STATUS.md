@@ -1,8 +1,8 @@
 # Project status
 
 **Project:** HopRAG — GraphRAG for multi-hop QA
-**Current phase:** Phase 1 (Data + vector baseline) — ✅ **COMPLETE, baseline measured**
-**Last updated:** 2026-12-26 (Phase 1, corrected)
+**Current phase:** Phase 3 (Entity resolution) — ✅ **COMPLETE** · Phase 4 (Load graph) — next
+**Last updated:** 2026-12-27 (Phase 2 complete)
 
 ## Done
 
@@ -13,6 +13,73 @@
 - ADR-0003 Python pinned to 3.14, venv built by absolute path.
 - Phase 0 scaffolding written: docker-compose, Makefile, pinned deps, config/db/llm/schema/health
   modules, 9 tests.
+
+## Phase 3 entity resolution — MEASURED 2026-12-27
+
+`data/entities_resolved.json`. Type-aware rules, no embeddings needed (ADR-0007).
+
+Source extraction sha `19f8405b887b48ab` (1,491 rows, 1,475 ok) — recorded in
+the artifact so a stale resolution announces itself.
+
+| | before | after |
+| --- | --- | --- |
+| **bridge questions bridgeable** | 88/119 (74%) | **101/119 (85%)** |
+| comparison questions | 4/29 (14%) | 5/29 (17%) |
+| all questions | 92/148 (62%) | 106/148 (72%) |
+| distinct entities | 10,993 | 10,907 |
+| multi-member clusters | — | 71 |
+| generic flagged (>25 chunks) | — | 18 |
+
+The denominator is 119, not 112: earlier runs silently excluded questions whose
+gold chunks failed extraction, which inflated the rate. After recovering those
+chunks the rate held at 85%.
+
+**False-merge rate ~11%** (7/66 clusters) — ESTIMATED, Claude-verified, not
+human-verified. All are family-name collisions (Maysles brothers, Schmeichel
+father/son, Møller and FitzGeorge families) or a plural (Rolling Stone /
+Rolling Stones). Documented as a limitation, not hacked around.
+
+Generic suppression costs 1 bridge question (85% → 84%), so the flag stays
+advisory and Phase 5 decides whether to honour it.
+
+## Phase 2 extraction — MEASURED 2026-12-27
+
+`data/extractions.jsonl` (gitignored, 4.02h to rebuild). qwen3:8b, 4 workers,
+14 relation types, 9.7s/chunk.
+
+| | value |
+| --- | --- |
+| Chunks | 1,491 (**16 failed, 1.1%**) |
+| Non-empty | 1,464 (**98.2%**) |
+| Entities | 15,282 |
+| Relations | 8,524 (5.7/chunk) |
+| Direction-repaired | 848 |
+| Drop rate (domain/range) | 27% |
+| Relation precision | **64.7% — ESTIMATED by LLM judge, never human-verified** |
+
+Two retry passes were needed. The first left 57 failures (3.8%); all were the
+`num_predict=1024` cap truncating JSON mid-object on long, entity-dense chunks
+(median 810 chars vs 462 for successful ones). Every retry truncated at the
+same point, so retrying could never help. Raising the cap to 2048 recovered 41
+of 57. See ADR-0006.
+
+### Gold-pair bridging — the GraphRAG precondition
+
+| | qwen3:4b (superseded) | qwen3:8b |
+| --- | --- | --- |
+| gold pairs sharing an entity | 34/150 (23%) | **89/150 (59%)** |
+| empty gold chunk | 97 | 4 |
+| **bridge questions bridgeable** | — | **85/112 (76%)** |
+| comparison questions bridgeable | — | 4/28 (14%) |
+
+The comparison figure is correct behaviour, not a defect: those questions name
+both entities up front, so their gold paragraphs share nothing by design.
+Vector retrieval already handles them (0.879 sf_recall at baseline). Traversal
+is for bridge questions, and 76% of those now have a path.
+
+**The first extraction run (qwen3:4b) would have made Phases 4-7 meaningless** —
+only 23% of gold pairs were connectable. See ADR-0006 for how the bake-off
+missed it.
 
 ## Phase 1 baseline — MEASURED 2026-12-26 (corrected)
 

@@ -27,12 +27,18 @@ class Settings(BaseSettings):
     # reasoning on = 6.17s/call, off = 0.25s/call, identical answers on probes.
     # Reasoning traces also risk leaking into the answer string and destroying EM.
     ollama_reasoning: bool = False
-    # Extraction uses a DIFFERENT model from question answering, deliberately.
-    # Measured on 30 gold chunks: qwen3:4b runs 5.4s/chunk against the 8B's
-    # 22.2s with 6.4 vs 6.5 relations kept -- 4x faster for the same yield.
-    # The 8B stays the QA model so the Phase 1 baseline remains valid; swapping
-    # it would invalidate every number in results/baseline_*.csv.
-    extraction_model: str = "qwen3:4b"
+    # qwen3:8b. An earlier version used qwen3:4b on the strength of a bake-off
+    # that measured the wrong thing twice: it sampled only GOLD chunks (the
+    # most content-rich paragraphs in the corpus) and its "validity rate"
+    # counted an EMPTY extraction as valid. Re-measured on 40 RANDOM chunks:
+    #
+    #   model      non-empty  ents/chunk  rels/chunk  s/chunk  full run
+    #   qwen3:4b       55%        4.5        2.5        3.0     1.2h
+    #   qwen3:8b       98%       10.1        5.5        9.3     3.8h
+    #
+    # The 4B silently returned {} on 41% of the corpus. 3x slower for 2.2x the
+    # relations and 98% coverage is the right trade. See ADR-0006.
+    extraction_model: str = "qwen3:8b"
     # Deliberately NOT the extraction model: a model grading its own output
     # shares its own blind spots. The 8B judges what the 4B extracted.
     judge_model: str = "qwen3:8b"
@@ -44,7 +50,14 @@ class Settings(BaseSettings):
     # exhausts the context window, and an unbounded loop inside a multi-hour
     # batch job is indistinguishable from a hang.
     # ~11 entities + ~7 relations of JSON measures around 400-700 tokens.
-    extraction_num_predict: int = 1024
+    #
+    # Raised 1024 -> 2048 on 2026-12-27. The original cap stopped the runaway
+    # but was too tight for long, entity-dense chunks: 57 of 1,491 (3.8%)
+    # failed with the JSON truncated mid-object, every retry truncating at the
+    # same point. Failing chunks had median text length 810 chars against 462
+    # for successful ones. Measured on 5 of them: 1024 -> 0/5 parsed,
+    # 2048 -> 3/5, 3072 -> 3/5. 3072 buys nothing for 30% more time.
+    extraction_num_predict: int = 2048
     # Caps prompt + output. Smaller context also speeds prompt ingestion.
     extraction_num_ctx: int = 4096
     # Parallel extraction workers. Measured on qwen3:4b with

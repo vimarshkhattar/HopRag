@@ -3,8 +3,13 @@
 The guide endorses an LLM judge for scoring, but a judge is only worth the
 calibration behind it. Two safeguards:
 
-  * The judge model is NOT the extraction model. qwen3:4b extracts; qwen3:8b
-    judges. A model grading its own output shares its own blind spots.
+  * Ideally the judge is not the extraction model. That is no longer possible:
+    qwen3:8b is the only local model that can do both jobs. qwen3:4b ignores
+    reasoning=False and narrates ("First, the question is...") so every verdict
+    is unparseable; llama3.2:3b parses but answers UNCLEAR 82% of the time.
+    So the 8B judges its own output, and the bias that invites is bounded by
+    measurement rather than assumed away: on the 28 relations llama3.2:3b was
+    willing to decide, it agreed with qwen3:8b 27/28 (96%).
   * Every verdict is written to disk with the evidence sentence, so a human
     can spot-check a sample and we can report judge-vs-human agreement rather
     than asking anyone to trust the judge.

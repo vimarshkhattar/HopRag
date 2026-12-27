@@ -16,30 +16,39 @@ from collections import Counter
 from pathlib import Path
 from statistics import mean
 
+from hoprag.config import get_settings
 from hoprag.data import build_corpus, load_sample
 from hoprag.extraction import extract_chunk, get_extractor
 
 OUT = Path("results")
 
 
-def sample_chunks(n: int):
-    """Gold paragraphs first.
+def sample_chunks(n: int, gold_only: bool = False):
+    """RANDOM chunks by default, deterministically seeded.
 
-    Distractors are padding; the graph only has to connect hops through
-    paragraphs that actually support an answer, so quality on gold chunks is
-    what decides whether traversal can work at all."""
+    An earlier version sampled gold paragraphs only. That was wrong: gold
+    paragraphs are the most content-rich in the corpus, so a model can look
+    perfect on them while silently returning nothing on ordinary chunks --
+    which is exactly what qwen3:4b did on 41% of the corpus. A model is
+    chosen for the whole corpus, so it must be measured on the whole corpus.
+    """
+    import random
+
     examples = load_sample()
     corpus = build_corpus(examples)
-    gold_titles = [t for e in examples for t in e.gold_titles]
-    seen, chunks = set(), []
-    for title in gold_titles:
-        c = corpus.by_title(title)
-        if c and c.chunk_id not in seen:
-            seen.add(c.chunk_id)
-            chunks.append(c)
-        if len(chunks) >= n:
-            break
-    return chunks
+    if gold_only:
+        seen, chunks = set(), []
+        for title in (t for e in examples for t in e.gold_titles):
+            c = corpus.by_title(title)
+            if c and c.chunk_id not in seen:
+                seen.add(c.chunk_id)
+                chunks.append(c)
+            if len(chunks) >= n:
+                break
+        return chunks
+    chunks = list(corpus.chunks.values())
+    random.Random(get_settings().random_seed).shuffle(chunks)
+    return chunks[:n]
 
 
 def run_model(model: str, chunks: list) -> dict:
@@ -55,6 +64,9 @@ def run_model(model: str, chunks: list) -> dict:
               f"dropped={len(r.dropped):2d}  {c.title[:38]}", flush=True)
 
     ok = [r for r in results if r.ok]
+    # An extraction that parses but contains nothing is not a success. Counting
+    # it as one is what hid qwen3:4b's 41% silent-empty rate.
+    non_empty = [r for r in ok if r.extraction.entities]
     total_rel = sum(len(r.extraction.relations) for r in ok)
     total_drop = sum(len(r.dropped) for r in ok)
     reasons = Counter(why for r in ok for *_, why in r.dropped)
@@ -63,6 +75,7 @@ def run_model(model: str, chunks: list) -> dict:
         "model": model,
         "n_chunks": len(chunks),
         "validity_rate": round(len(ok) / len(chunks), 4),
+        "non_empty_rate": round(len(non_empty) / len(chunks), 4),
         "retry_rate": round(mean(r.attempts > 1 for r in results), 4),
         "mean_s_per_chunk": round(mean(r.elapsed_s for r in results), 2),
         "projected_1491_hours": round(mean(r.elapsed_s for r in results) * 1491 / 3600, 2),
@@ -99,11 +112,11 @@ def main() -> int:
         print(f"    -> {path}\n")
 
     print("\n" + "=" * 102)
-    print(f"{'model':<16}{'valid':>7}{'retry':>7}{'s/chunk':>9}{'est hrs':>9}"
+    print(f"{'model':<16}{'valid':>7}{'nonEmpty':>10}{'retry':>7}{'s/chunk':>9}{'est hrs':>9}"
           f"{'ents':>7}{'rels':>7}{'drop%':>8}")
     print("=" * 102)
     for s in summaries:
-        print(f"{s['model']:<16}{s['validity_rate']:>7.1%}{s['retry_rate']:>7.1%}"
+        print(f"{s['model']:<16}{s['validity_rate']:>7.1%}{s['non_empty_rate']:>10.1%}{s['retry_rate']:>7.1%}"
               f"{s['mean_s_per_chunk']:>9.1f}{s['projected_1491_hours']:>9.1f}"
               f"{s['mean_entities']:>7.1f}{s['mean_relations_kept']:>7.1f}{s['drop_rate']:>8.1%}")
     print()

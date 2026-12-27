@@ -12,19 +12,35 @@ measured two ways — domain/range violations (automatic) and relation precision
 
 ## Decisions
 
-### 1. Extraction model is qwen3:4b, not qwen3:8b
+### 1. Extraction model is qwen3:8b
 
-Measured on 30 gold chunks:
+**This decision was originally made the other way, and was wrong. The first
+bake-off measured the wrong thing twice:**
 
-| model | validity | s/chunk | projected 1491 | relations/chunk | drop |
-| --- | --- | --- | --- | --- | --- |
-| qwen3:8b | 100% | 22.2 | 9.2h | 6.5 | 32% |
-| **qwen3:4b** | 100% | **5.4** (4 workers) | **2.2h** | 6.4 | 35% |
-| llama3.2:3b | 93% | 184.6 | 76.5h | 0.5 | 83% |
+1. It sampled **only gold chunks** — the most content-rich paragraphs in the
+   corpus. A model can look perfect on those and fail on ordinary ones.
+2. Its "validity rate" counted an **empty extraction as valid**. A model
+   returning `{entities: [], relations: []}` scored 100%.
 
-The 4B is 4x faster for the same yield. llama3.2:3b was eliminated outright —
-it has no native structured-output support, so the client burns tokens coercing
-it.
+Under those metrics qwen3:4b scored 100% validity and 4x the speed, and was
+chosen. It had in fact returned nothing at all on 41% of the corpus — which
+only surfaced in Phase 3, when 65% of gold pairs turned out to have a chunk
+with no entities.
+
+Re-measured on **40 random chunks** with a non-empty rate:
+
+| model | non-empty | ents/chunk | rels/chunk | precision | **correct rels/chunk** | s/chunk | full run |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| qwen3:4b | 55% | 4.5 | 2.5 | 73.3% | 1.8 | 3.0 | 1.2h |
+| **qwen3:8b** | **98%** | **10.1** | **5.5** | 64.7% | **3.6** | 9.3 | 3.8h |
+
+The 4B had *higher precision on a smaller, easier subset*. Judged on correct
+relations per chunk — the quantity that actually determines graph density —
+the 8B yields 2x more. llama3.2:3b remains eliminated: no native structured
+output, 76.5h projected.
+
+**Lesson: a coverage metric is not optional.** Precision over a subset the
+model chose for itself is meaningless.
 
 **qwen3:8b remains the QA model.** Swapping it would invalidate every number in
 `results/baseline_*.csv`.
@@ -60,13 +76,27 @@ Precision across the iterations, all judged on the same 30 chunks:
 | v2 −SPOUSE_OF, tightened MEMBER_OF/CREATED/BORN_IN | 68.6% | 102 | 15 |
 | **v3 −PART_OF** | **73.3%** | 91 | 14 |
 
-Gate threshold was 70%. Passed at v3.
+Gate threshold was 70%. Passed at v3 — but on qwen3:4b output. Re-measured on
+qwen3:8b output over 40 random chunks, precision is **64.7%** with 2x the
+correct relations per chunk. The schema decisions above still hold; only the
+headline precision changed, because the 8B attempts the hard chunks the 4B
+skipped.
 
 ### 4. Three correctness fixes that were not about the schema
 
-- **Bounded output.** `num_predict` was unset, so one chunk ran away for ~38
-  minutes while its neighbours averaged 29s. Unbounded generation inside a
-  batch job is indistinguishable from a hang. Now capped at 1024.
+- **Bounded output, then bounded less tightly.** `num_predict` was unset, so
+  one chunk ran away for ~38 minutes while its neighbours averaged 29s.
+  Unbounded generation inside a batch job is indistinguishable from a hang.
+  Capped at 1024 — which then proved too tight: 57 of 1,491 chunks (3.8%)
+  failed with the JSON truncated mid-object. Failing chunks had median text
+  length 810 chars against 462 for successful ones. Measured on 5 of them:
+  1024 parsed 0/5, 2048 parsed 3/5, 3072 parsed 3/5. Raised to 2048, which
+  recovered 41 of the 57. Final failure rate 1.1%.
+
+  Both halves of this are worth keeping: an unbounded cap hangs, and a tight
+  one fails silently and *deterministically* — every retry truncated at the
+  same token, so the retry loop could never recover them. A retry policy only
+  helps against transient failures.
 - **Direction repair.** ~15% of invalid relations were simply backwards. Where
   the reverse type-checks and the forward does not, the edge is reversed rather
   than dropped — unambiguous because the type system decides it. Repairs are
