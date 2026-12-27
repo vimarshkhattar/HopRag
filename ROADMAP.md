@@ -14,10 +14,11 @@ extended with a trained PyTorch reranker and a LangGraph multi-hop agent.
 | 3 | Python pinned to 3.14, venv built by absolute path. | [0003](docs/adr/0003-python-pin.md) |
 | 4 | Project lives outside iCloud-synced folders. | [0004](docs/adr/0004-project-location.md) |
 | 5 | Over-fetch 50 from HNSW, truncate to top-k. | [0005](docs/adr/0005-ann-overfetch.md) |
-| 6 | Local Ollama only, zero paid API spend. Carried over from VaultRAG. | pending ADR-0006 |
-| 7 | Hard checkpoint after Phase 5 — ship README + results table + tag v0.1 before Phases 6–8. | pending ADR-0007 |
+| 6 | Extraction schema shaped by measurement; qwen3:4b extracts, qwen3:8b judges. | [0006](docs/adr/0006-extraction-schema-and-model.md) |
+| 7 | Local Ollama only, zero paid API spend. Carried over from VaultRAG. | pending ADR-0007 |
+| 8 | Hard checkpoint after Phase 5 — ship README + results table + tag v0.1 before Phases 6–8. | pending ADR-0008 |
 
-Decision 6 carries a new risk under this scope: see ADR-0001 Consequences. Extraction quality
+Decision 7 carries a new risk under this scope: see ADR-0001 Consequences. Extraction quality
 gates the whole graph, and small local models adhere to JSON schemas less reliably than frontier
 APIs. Phase 2 measures this before we commit to it.
 

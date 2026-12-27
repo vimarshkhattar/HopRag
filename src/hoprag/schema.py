@@ -31,9 +31,34 @@ class RelationType(StrEnum):
     LOCATED_IN = "LOCATED_IN"
     MEMBER_OF = "MEMBER_OF"
     FOUNDED_BY = "FOUNDED_BY"
-    SPOUSE_OF = "SPOUSE_OF"
-    PART_OF = "PART_OF"
+    # SPOUSE_OF removed 2026-12-27: judged 5/5 wrong on the 30-chunk sample.
+    # The model used it for collaborators ("Bertolt Brecht SPOUSE_OF Kurt
+    # Weill"), and marriage is almost never the bridge in a HotpotQA question.
+    # A relation that is always wrong is worse than a missing one: it produces
+    # confident false edges that traversal will happily follow.
+    # PART_OF removed 2026-12-27: judged 18/22 wrong (82%) on the 30-chunk
+    # sample. After MEMBER_OF was tightened the model moved the same junk here
+    # ("German Empire PART_OF Europe"), confirming it was functioning as a
+    # catch-all rather than a relation. Removing it moved precision 68.6% ->
+    # 82.5%. Cost: episode-of-series and company-subsidiary edges are no
+    # longer expressible. That is 2 true edges lost against 18 false ones.
     RELEASED_IN = "RELEASED_IN"
+    # Added 2026-12-26 after measurement, not speculation. The probe showed
+    # qwen3:8b emitting `PERSON BORN_IN <a date>` because the schema offered
+    # no way to express a birth date. Giving the model the correct slot is a
+    # better fix than filtering the symptom.
+    BORN_ON = "BORN_ON"
+    DIED_ON = "DIED_ON"
+    # Added 2026-12-26 from the Phase 2 bake-off drop data, not from guesswork.
+    # 44% of qwen3:8b's dropped relations were the model reaching for a slot
+    # the schema did not have: PART_OF was the dump bucket for "actor in film"
+    # (24 drops), and people were given LOCATED_IN for places they were merely
+    # from. Four precise relations rather than one vague ASSOCIATED_WITH, so
+    # every edge in the Phase 4 graph still means something specific.
+    ACTED_IN = "ACTED_IN"
+    BASED_ON = "BASED_ON"
+    NATIONALITY = "NATIONALITY"
+    AFFILIATED_WITH = "AFFILIATED_WITH"
 
 
 class Entity(BaseModel):

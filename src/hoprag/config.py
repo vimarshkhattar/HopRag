@@ -27,7 +27,33 @@ class Settings(BaseSettings):
     # reasoning on = 6.17s/call, off = 0.25s/call, identical answers on probes.
     # Reasoning traces also risk leaking into the answer string and destroying EM.
     ollama_reasoning: bool = False
+    # Extraction uses a DIFFERENT model from question answering, deliberately.
+    # Measured on 30 gold chunks: qwen3:4b runs 5.4s/chunk against the 8B's
+    # 22.2s with 6.4 vs 6.5 relations kept -- 4x faster for the same yield.
+    # The 8B stays the QA model so the Phase 1 baseline remains valid; swapping
+    # it would invalidate every number in results/baseline_*.csv.
+    extraction_model: str = "qwen3:4b"
+    # Deliberately NOT the extraction model: a model grading its own output
+    # shares its own blind spots. The 8B judges what the 4B extracted.
+    judge_model: str = "qwen3:8b"
     ollama_num_predict: int = 64  # HotpotQA answers are short spans or yes/no
+    # Extraction emits a whole JSON object, so it needs far more room than an
+    # answer span -- but it MUST be bounded. Leaving it unbounded let one chunk
+    # run away for ~38 minutes during the Phase 2 bake-off while the first
+    # three averaged 29s. A model that starts repeating will generate until it
+    # exhausts the context window, and an unbounded loop inside a multi-hour
+    # batch job is indistinguishable from a hang.
+    # ~11 entities + ~7 relations of JSON measures around 400-700 tokens.
+    extraction_num_predict: int = 1024
+    # Caps prompt + output. Smaller context also speeds prompt ingestion.
+    extraction_num_ctx: int = 4096
+    # Parallel extraction workers. Measured on qwen3:4b with
+    # OLLAMA_NUM_PARALLEL=4: 1 worker 11.8s/chunk, 2 -> 7.8s, 4 -> 5.4s,
+    # 8 -> 4.8s but relations/chunk fell 6.4 -> 5.3. Four is the knee.
+    # Note: an earlier test found parallelism worthless, but that was qwen3:8b
+    # (5.2GB) on an 18GB machine -- memory-bound, not a hard limit. The 4B
+    # (2.5GB) leaves room for concurrent KV caches.
+    extraction_workers: int = 4
 
     # --- Embeddings ---
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"

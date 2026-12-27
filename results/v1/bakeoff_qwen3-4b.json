@@ -1,0 +1,2089 @@
+{
+  "model": "qwen3:4b",
+  "n_chunks": 30,
+  "validity_rate": 1.0,
+  "retry_rate": 0,
+  "mean_s_per_chunk": 7.79,
+  "projected_1491_hours": 3.23,
+  "mean_entities": 6.53,
+  "mean_relations_kept": 1.43,
+  "drop_rate": 0.7171,
+  "top_drop_reasons": [
+    [
+      "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK",
+      30
+    ],
+    [
+      "target not in entity list",
+      23
+    ],
+    [
+      "target is ORGANIZATION, expected PERSON",
+      9
+    ],
+    [
+      "source is WORK, expected ORGANIZATION/PERSON",
+      8
+    ]
+  ],
+  "results": [
+    {
+      "chunk_id": "0e5a1e739220c13a",
+      "title": "Royal Flash (film)",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 15.53,
+      "error": null,
+      "entities": [
+        {
+          "name": "Royal Flash",
+          "type": "WORK"
+        },
+        {
+          "name": "George MacDonald Fraser",
+          "type": "PERSON"
+        },
+        {
+          "name": "Flashman",
+          "type": "WORK"
+        },
+        {
+          "name": "Malcolm McDowell",
+          "type": "PERSON"
+        },
+        {
+          "name": "Oliver Reed",
+          "type": "PERSON"
+        },
+        {
+          "name": "Otto von Bismarck",
+          "type": "PERSON"
+        },
+        {
+          "name": "Alan Bates",
+          "type": "PERSON"
+        },
+        {
+          "name": "Rudi von Sternberg",
+          "type": "PERSON"
+        },
+        {
+          "name": "Florinda Bolkan",
+          "type": "PERSON"
+        },
+        {
+          "name": "Lola Montez",
+          "type": "PERSON"
+        },
+        {
+          "name": "Richard Lester",
+          "type": "PERSON"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Royal Flash",
+          "type": "DIRECTED_BY",
+          "target": "Richard Lester"
+        },
+        {
+          "source": "Oliver Reed",
+          "type": "SPOUSE_OF",
+          "target": "Otto von Bismarck"
+        },
+        {
+          "source": "Alan Bates",
+          "type": "SPOUSE_OF",
+          "target": "Rudi von Sternberg"
+        },
+        {
+          "source": "Florinda Bolkan",
+          "type": "SPOUSE_OF",
+          "target": "Lola Montez"
+        }
+      ],
+      "dropped": [
+        [
+          "Royal Flash",
+          "RELEASED_IN",
+          "1975",
+          "target not in entity list"
+        ],
+        [
+          "Royal Flash",
+          "CREATED",
+          "George MacDonald Fraser",
+          "source is WORK, expected ORGANIZATION/PERSON"
+        ],
+        [
+          "Malcolm McDowell",
+          "PART_OF",
+          "Royal Flash",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Oliver Reed",
+          "PART_OF",
+          "Royal Flash",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Alan Bates",
+          "PART_OF",
+          "Royal Flash",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Florinda Bolkan",
+          "PART_OF",
+          "Royal Flash",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "e742900cf35c9653",
+      "title": "Otto von Bismarck",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 10.72,
+      "error": null,
+      "entities": [
+        {
+          "name": "Otto Eduard Leop: Prince of Bismarck, Duke of Lauenburg",
+          "type": "PERSON"
+        },
+        {
+          "name": "Eric Hobsbawm",
+          "type": "PERSON"
+        },
+        {
+          "name": "Prussian",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "German Empire",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Europe",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Alsace-Lorraine",
+          "type": "LOCATION"
+        },
+        {
+          "name": "First World War",
+          "type": "EVENT"
+        }
+      ],
+      "relations": [
+        {
+          "source": "First World War",
+          "type": "LOCATED_IN",
+          "target": "Europe"
+        }
+      ],
+      "dropped": [
+        [
+          "Otto Eduard Leopold, Prince of Bismarck, Duke of Lauenburg",
+          "BORN_ON",
+          "1 April 1815",
+          "source not in entity list"
+        ],
+        [
+          "Otto Eduard Leopold, Prince of Bismarck, Duke of Lauenburg",
+          "DIED_ON",
+          "30 July 1898",
+          "source not in entity list"
+        ],
+        [
+          "Otto Eduard Leopold, Prince of Bismarck, Duke of Lauenburg",
+          "SPOUSE_OF",
+          "unknown",
+          "source not in entity list"
+        ],
+        [
+          "Otto Eduard Leopold, Prince of Bismarck, Duke of Lauenburg",
+          "PART_OF",
+          "German Empire",
+          "source not in entity list"
+        ],
+        [
+          "Eric Hobsbawm",
+          "SPOUSE_OF",
+          "unknown",
+          "target not in entity list"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "dbb9ef121b4a5f47",
+      "title": "Pacific Mozart Ensemble",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 8.71,
+      "error": null,
+      "entities": [
+        {
+          "name": "Pacific Edge Voices",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "The Pacific Mozart Ensemble (PME)",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Berkeley, CA",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Dave Brubeck",
+          "type": "PERSON"
+        },
+        {
+          "name": "Meredith Monk",
+          "type": "PERSON"
+        },
+        {
+          "name": "Kent Nagano",
+          "type": "PERSON"
+        },
+        {
+          "name": "Sufjan Stevens",
+          "type": "PERSON"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Pacific Edge Voices",
+          "type": "LOCATED_IN",
+          "target": "Berkeley, CA"
+        }
+      ],
+      "dropped": [
+        [
+          "Pacific Edge Voices",
+          "FOUNDED_BY",
+          "The Pacific Mozart Ensemble (PME)",
+          "target is ORGANIZATION, expected PERSON"
+        ],
+        [
+          "Dave Brubeck",
+          "PART_OF",
+          "Pacific Edge Voices",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Meredith Monk",
+          "PART_OF",
+          "Pacific Edge Voices",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Kent Nagano",
+          "PART_OF",
+          "Pacific Edge Voices",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Sufjan Stevens",
+          "PART_OF",
+          "Pacific Edge Voices",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "6dc45e4dfb165646",
+      "title": "Kurt Weill",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 8.02,
+      "error": null,
+      "entities": [
+        {
+          "name": "Kurt Julian Weill",
+          "type": "PERSON"
+        },
+        {
+          "name": "Bertolt Brecht",
+          "type": "PERSON"
+        },
+        {
+          "name": "The Threepenny Opera",
+          "type": "WORK"
+        },
+        {
+          "name": "Mack the Knife",
+          "type": "WORK"
+        },
+        {
+          "name": "United States",
+          "type": "LOCATION"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Kurt Julian Weill",
+          "type": "SPOUSE_OF",
+          "target": "Bertolt Brecht"
+        },
+        {
+          "source": "Mack the Knife",
+          "type": "PART_OF",
+          "target": "The Threepenny Opera"
+        }
+      ],
+      "dropped": [
+        [
+          "Kurt Julian Weill",
+          "PART_OF",
+          "The Threepenny Opera",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Kurt Julian Weill",
+          "FOUNDED_BY",
+          "United States",
+          "source is PERSON, expected ORGANIZATION"
+        ],
+        [
+          "Kurt Julian Weill",
+          "BORN_ON",
+          "March 2, 1900",
+          "target not in entity list"
+        ],
+        [
+          "Kurt Julian Weill",
+          "DIED_ON",
+          "April 3, 1950",
+          "target not in entity list"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "b524552831f3dfcd",
+      "title": "Believe (Jai McDowall album)",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 7.72,
+      "error": null,
+      "entities": [
+        {
+          "name": "Believe",
+          "type": "WORK"
+        },
+        {
+          "name": "Jai McDowall",
+          "type": "PERSON"
+        },
+        {
+          "name": "Britain's Got Talent",
+          "type": "EVENT"
+        },
+        {
+          "name": "Sony Music",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Syco Music",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Daybreak",
+          "type": "EVENT"
+        }
+      ],
+      "relations": [],
+      "dropped": [
+        [
+          "Believe",
+          "CREATED",
+          "Jai McDowall",
+          "source is WORK, expected ORGANIZATION/PERSON"
+        ],
+        [
+          "Believe",
+          "RELEASED_IN",
+          "9 December 2011",
+          "target not in entity list"
+        ],
+        [
+          "Believe",
+          "RELEASED_IN",
+          "Sony Music",
+          "target is ORGANIZATION, expected DATE/LOCATION"
+        ],
+        [
+          "Believe",
+          "RELEASED_IN",
+          "Syco Music",
+          "target is ORGANIZATION, expected DATE/LOCATION"
+        ],
+        [
+          "Jai McDowall",
+          "SPOUSE_OF",
+          "Britain's Got Talent",
+          "target is EVENT, expected PERSON"
+        ],
+        [
+          "Jai McDowall",
+          "PART_OF",
+          "Daybreak",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "b039c4247cabdf21",
+      "title": "With or Without You",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 11.05,
+      "error": null,
+      "entities": [
+        {
+          "name": "With or Without You",
+          "type": "WORK"
+        },
+        {
+          "name": "U2",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "The Joshua Tree",
+          "type": "WORK"
+        },
+        {
+          "name": "Billboard",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "RPM",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "United States",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Canada",
+          "type": "LOCATION"
+        },
+        {
+          "name": "1987",
+          "type": "DATE"
+        },
+        {
+          "name": "16 March 1:1987",
+          "type": "DATE"
+        }
+      ],
+      "relations": [
+        {
+          "source": "The Joshua Tree",
+          "type": "PART_OF",
+          "target": "U2"
+        },
+        {
+          "source": "The Joshua Tree",
+          "type": "RELEASED_IN",
+          "target": "1987"
+        },
+        {
+          "source": "With or Without You",
+          "type": "PART_OF",
+          "target": "Billboard"
+        },
+        {
+          "source": "With or Without You",
+          "type": "PART_OF",
+          "target": "RPM"
+        },
+        {
+          "source": "With or Without You",
+          "type": "PART_OF",
+          "target": "United States"
+        },
+        {
+          "source": "With or Without You",
+          "type": "PART_OF",
+          "target": "Canada"
+        }
+      ],
+      "dropped": [
+        [
+          "With or Without You",
+          "CREATED",
+          "U2",
+          "source is WORK, expected ORGANIZATION/PERSON"
+        ],
+        [
+          "With or Without You",
+          "RELEASED_IN",
+          "16 March 1987",
+          "target not in entity list"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "1d292ea8efe98b90",
+      "title": "Lake Louisvilla, Louisville",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 7.07,
+      "error": null,
+      "entities": [
+        {
+          "name": "Lake Louisvilla",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Louisville",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Kentucky",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Westport Road",
+          "type": "LOCATION"
+        },
+        {
+          "name": "KY 22",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Oldham County",
+          "type": "LOCATION"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Lake Louisvilla",
+          "type": "LOCATED_IN",
+          "target": "Louisville"
+        },
+        {
+          "source": "Lake Louisvilla",
+          "type": "LOCATED_IN",
+          "target": "Kentucky"
+        },
+        {
+          "source": "Lake Louisvilla",
+          "type": "PART_OF",
+          "target": "Oldham County"
+        },
+        {
+          "source": "Lake Louisvilla",
+          "type": "PART_OF",
+          "target": "Westport Road"
+        },
+        {
+          "source": "Lake Louisvilla",
+          "type": "PART_OF",
+          "target": "KY 22"
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "chunk_id": "53578987af5b1d48",
+      "title": "Oldham County, Kentucky",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 4.6,
+      "error": null,
+      "entities": [
+        {
+          "name": "Oldham County",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Kentucky",
+          "type": "LOCATION"
+        },
+        {
+          "name": "La Grange",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Colonel William Oldham",
+          "type": "PERSON"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Oldham County",
+          "type": "LOCATED_IN",
+          "target": "Kentucky"
+        }
+      ],
+      "dropped": [
+        [
+          "Oldham County",
+          "BORN_IN",
+          "Kentucky",
+          "source is LOCATION, expected PERSON"
+        ],
+        [
+          "Old",
+          "BORN_IN",
+          "Kentucky",
+          "source not in entity list"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "5075187b79981c09",
+      "title": "Para Hills West, South Australia",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 4.53,
+      "error": null,
+      "entities": [
+        {
+          "name": "Para Hills West",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Adelaide",
+          "type": "LOCATION"
+        },
+        {
+          "name": "South Australia",
+          "type": "LOCATION"
+        },
+        {
+          "name": "City of Salisbury",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Main North Road",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Parafield Airport",
+          "type": "LOCATION"
+        },
+        {
+          "name": "McIntyre Road",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Bridge Road",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Maxwell Road",
+          "type": "LOCATION"
+        }
+      ],
+      "relations": [],
+      "dropped": []
+    },
+    {
+      "chunk_id": "74637eb7ad496d16",
+      "title": "City of Salisbury",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 1.92,
+      "error": null,
+      "entities": [
+        {
+          "name": "The City of Salisbury",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Adelaide",
+          "type": "LOCATION"
+        },
+        {
+          "name": "South Australia",
+          "type": "LOCATION"
+        }
+      ],
+      "relations": [],
+      "dropped": []
+    },
+    {
+      "chunk_id": "8df3592e36b94bb9",
+      "title": "Blackadder's Christmas Carol",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 12.8,
+      "error": null,
+      "entities": [
+        {
+          "name": "Blackadder's Christmas Carol",
+          "type": "WORK"
+        },
+        {
+          "name": "Blackadder",
+          "type": "WORK"
+        },
+        {
+          "name": "Charles Dickens",
+          "type": "PERSON"
+        },
+        {
+          "name": "A Christmas Carol",
+          "type": "WORK"
+        },
+        {
+          "name": "Blackadder the Third",
+          "type": "WORK"
+        },
+        {
+          "name": "Blackadder Goes Forth",
+          "type": "WORK"
+        },
+        {
+          "name": "Hugh Laurie",
+          "type": "PERSON"
+        },
+        {
+          "name": "BBC",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "BBC1",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "23 December 1988",
+          "type": "DATE"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Blackadder's Christmas Carol",
+          "type": "PART_OF",
+          "target": "Blackadder"
+        },
+        {
+          "source": "Blackadder's Christmas Carol",
+          "type": "PART_OF",
+          "target": "Blackadder"
+        },
+        {
+          "source": "Blackadder",
+          "type": "PART_OF",
+          "target": "A Christmas Carol"
+        },
+        {
+          "source": "Blackadder's Christmas Carol",
+          "type": "RELEASED_IN",
+          "target": "23 December 1988"
+        }
+      ],
+      "dropped": [
+        [
+          "Blackadder",
+          "PART_OF",
+          "Charles Dickens",
+          "target is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Blackadder's Christmas Carol",
+          "LOCATED_IN",
+          "Blackadder the Third",
+          "source is WORK, expected EVENT/LOCATION/ORGANIZATION"
+        ],
+        [
+          "Blackadder's Christmas Carol",
+          "LOCATED_IN",
+          "Blackadder Goes Forth",
+          "source is WORK, expected EVENT/LOCATION/ORGANIZATION"
+        ],
+        [
+          "Blackadder's Christmas Carol",
+          "SPOUSE_OF",
+          "Hugh Laurie",
+          "source is WORK, expected PERSON"
+        ],
+        [
+          "Blackadder's Christmas Carol",
+          "CREATED",
+          "BBC",
+          "source is WORK, expected ORGANIZATION/PERSON"
+        ],
+        [
+          "BBC",
+          "LOCATED_IN",
+          "BBC1",
+          "target is ORGANIZATION, expected LOCATION"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "ab68d0948c110f4f",
+      "title": "Hugh Laurie",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 6.13,
+      "error": null,
+      "entities": [
+        {
+          "name": "James Hugh Calum Laurie",
+          "type": "PERSON"
+        },
+        {
+          "name": "Stephen Fry",
+          "type": "PERSON"
+        },
+        {
+          "name": "A Bit of Fry & Laurie",
+          "type": "WORK"
+        },
+        {
+          "name": "Blackadder",
+          "type": "WORK"
+        },
+        {
+          "name": "Jeeves and Wooster",
+          "type": "WORK"
+        }
+      ],
+      "relations": [
+        {
+          "source": "James Hugh Calum Laurie",
+          "type": "SPOUSE_OF",
+          "target": "Stephen Fry"
+        }
+      ],
+      "dropped": [
+        [
+          "James Hugh Cal:um Laurie",
+          "PART_OF",
+          "A Bit of Fry & Laurie",
+          "source not in entity list"
+        ],
+        [
+          "James Hugh Calum Laurie",
+          "PART_OF",
+          "Blackadder",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "James Hugh Calum Laurie",
+          "PART_OF",
+          "Jeeves and Wooster",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "27706e796b9914eb",
+      "title": "Thomas Fitch (politician)",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 24.91,
+      "error": null,
+      "entities": [
+        {
+          "name": "Thomas Fitch",
+          "type": "PERSON"
+        },
+        {
+          "name": "Brigham Young",
+          "type": "PERSON"
+        },
+        {
+          "name": "The Church of Jesus Christ of Latter-day Saints",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Virgil",
+          "type": "PERSON"
+        },
+        {
+          "name": "Morgan",
+          "type": "PERSON"
+        },
+        {
+          "name": "Wyatt Earp",
+          "type": "PERSON"
+        },
+        {
+          "name": "Doc Holliday",
+          "type": "PERSON"
+        },
+        {
+          "name": "Billy Clanton",
+          "type": "PERSON"
+        },
+        {
+          "name": "Tom McLaury",
+          "type": "PERSON"
+        },
+        {
+          "name": "Frank McLaury",
+          "type": "PERSON"
+        },
+        {
+          "name": "October 25, 1881",
+          "type": "DATE"
+        },
+        {
+          "name": "O.K. Corral",
+          "type": "LOCATION"
+        }
+      ],
+      "relations": [
+        {
+          "source": "The Church of Jesus Christ of Latter-day Saints",
+          "type": "LOCATED_IN",
+          "target": "O.K. Corral"
+        }
+      ],
+      "dropped": [
+        [
+          "Thomas Fitch",
+          "DIRECTED_BY",
+          "The Church of Jesus Christ of Latter-day Saints",
+          "source is PERSON, expected WORK"
+        ],
+        [
+          "Thomas Fitch",
+          "CREATED",
+          "The Church of Jesus Christ of Latter-day Saints",
+          "target is ORGANIZATION, expected WORK"
+        ],
+        [
+          "Thomas Fitch",
+          "BORN_IN",
+          "The Church of Jesus Christ of Latter-day Saints",
+          "target is ORGANIZATION, expected LOCATION"
+        ],
+        [
+          "Thomas Fitch",
+          "DIED_IN",
+          "The Church of Jesus Christ of Latter-day Saints",
+          "target is ORGANIZATION, expected LOCATION"
+        ],
+        [
+          "Thomas Fitch",
+          "BORN_ON",
+          "January 27, 1838",
+          "target not in entity list"
+        ],
+        [
+          "Thomas Fitch",
+          "DIED_ON",
+          "November 12, 1923",
+          "target not in entity list"
+        ],
+        [
+          "Brigham Young",
+          "SPOUSE_OF",
+          "The Church of Jesus Christ of Latter-day Saints",
+          "target is ORGANIZATION, expected PERSON"
+        ],
+        [
+          "Brigham Young",
+          "PART_OF",
+          "The Church of Jesus Christ of Latter-day Saints",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Virgil",
+          "SPOUSE_OF",
+          "The Church of Jesus Christ of Latter-day Saints",
+          "target is ORGANIZATION, expected PERSON"
+        ],
+        [
+          "Morgan",
+          "SPOUSE_OF",
+          "The Church of Jesus Christ of Latter-day Saints",
+          "target is ORGANIZATION, expected PERSON"
+        ],
+        [
+          "Wyatt Earp",
+          "SPOUSE_OF",
+          "The Church of Jesus Christ of Latter-day Saints",
+          "target is ORGANIZATION, expected PERSON"
+        ],
+        [
+          "Doc Holliday",
+          "SPOUSE_OF",
+          "The Church of Jesus Christ of Latter-day Saints",
+          "target is ORGANIZATION, expected PERSON"
+        ],
+        [
+          "Billy Clanton",
+          "SPOUSE_OF",
+          "The Church of Jesus Christ of Latter-day Saints",
+          "target is ORGANIZATION, expected PERSON"
+        ],
+        [
+          "Tom McLaury",
+          "SPOUSE_OF",
+          "The Church of Jesus Christ of Latter-day Saints",
+          "target is ORGANIZATION, expected PERSON"
+        ],
+        [
+          "Frank McLaury",
+          "SPOUSE_OF",
+          "The Church of Jesus Christ of Latter-day Saints",
+          "target is ORGANIZATION, expected PERSON"
+        ],
+        [
+          "The Church of Jesus Christ of Latter-day Saints",
+          "PART_OF",
+          "October 25, 1881",
+          "target is DATE, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Billy Clanton",
+          "PART_OF",
+          "October 25, 1881",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Tom McLaury",
+          "PART_OF",
+          "October 25, 1881",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Frank McLaury",
+          "PART_OF",
+          "October 25, 1881",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "The Church of Jesus Christ of Latter-day Saints",
+          "RELEASED_IN",
+          "October 25, 1881",
+          "source is ORGANIZATION, expected EVENT/WORK"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "168d80b84d1006cf",
+      "title": "Doc Holliday",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 4.0,
+      "error": null,
+      "entities": [
+        {
+          "name": "John Henry \"Doc\" Holliday",
+          "type": "PERSON"
+        },
+        {
+          "name": "Wyatt Earp",
+          "type": "PERSON"
+        },
+        {
+          "name": "Gunfight at the O.K. Corral",
+          "type": "EVENT"
+        }
+      ],
+      "relations": [],
+      "dropped": [
+        [
+          "John Henry \"Doc\" Holliday",
+          "PART_OF",
+          "Gunfight at the O.K. Corral",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "John Henry \"Doc\" Holl: Holliday",
+          "SPOUSE_OF",
+          "Wyatt Earp",
+          "source not in entity list"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "aa47a73f07ecd0d8",
+      "title": "Vaisakhi List",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 6.04,
+      "error": null,
+      "entities": [
+        {
+          "name": "Vaisakhi List",
+          "type": "WORK"
+        },
+        {
+          "name": "Smeep Kang",
+          "type": "PERSON"
+        },
+        {
+          "name": "Jimmy Shergill",
+          "type": "PERSON"
+        },
+        {
+          "name": "Shruti Sodhi",
+          "type": "PERSON"
+        },
+        {
+          "name": "Sunil Grover",
+          "type": "PERSON"
+        },
+        {
+          "name": "22 April 2016",
+          "type": "DATE"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Vaisakhi List",
+          "type": "DIRECTED_BY",
+          "target": "Smeep Kang"
+        },
+        {
+          "source": "Vaisakhi List",
+          "type": "RELEASED_IN",
+          "target": "22 April 2016"
+        }
+      ],
+      "dropped": [
+        [
+          "Vaisakhi List",
+          "PART_OF",
+          "22 April 2016",
+          "target is DATE, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "3495c89b15379347",
+      "title": "Sunil Grover",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 6.23,
+      "error": null,
+      "entities": [
+        {
+          "name": "Sunil Grover",
+          "type": "PERSON"
+        },
+        {
+          "name": "Comedy nights with Kapil Show",
+          "type": "WORK"
+        },
+        {
+          "name": "The Kapil Sharma Show",
+          "type": "WORK"
+        },
+        {
+          "name": "3 August 1977",
+          "type": "DATE"
+        },
+        {
+          "name": "Kapil Show",
+          "type": "WORK"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Sunil Grover",
+          "type": "BORN_ON",
+          "target": "3 August 1977"
+        }
+      ],
+      "dropped": [
+        [
+          "Sunil Grover",
+          "PART_OF",
+          "Comedy nights with Kapil Show",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Sunil Grover",
+          "PART_OF",
+          "The Kapil Sharma Show",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Sunil Grover",
+          "PART_OF",
+          "Kapil Show",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "848d6efec793079f",
+      "title": "Twisted Fortune",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 16.72,
+      "error": null,
+      "entities": [
+        {
+          "name": "Twisted Fortune",
+          "type": "WORK"
+        },
+        {
+          "name": "Charlie Murphy",
+          "type": "PERSON"
+        },
+        {
+          "name": "Ike Barinholtz",
+          "type": "PERSON"
+        },
+        {
+          "name": "Jordan Peele",
+          "type": "PERSON"
+        },
+        {
+          "name": "Carol Alt",
+          "type": "PERSON"
+        },
+        {
+          "name": "Donnell Rawlings",
+          "type": "PERSON"
+        },
+        {
+          "name": "Dave Attell",
+          "type": "PERSON"
+        },
+        {
+          "name": "Davida Williams",
+          "type": "PERSON"
+        },
+        {
+          "name": "Victor Varnado",
+          "type": "PERSON"
+        },
+        {
+          "name": "Jim Yoakum",
+          "type": "PERSON"
+        },
+        {
+          "name": "Paul Sapiano",
+          "type": "PERSON"
+        },
+        {
+          "name": "Monty Python",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Graham Chapman",
+          "type": "PERSON"
+        },
+        {
+          "name": "Warner Bros.",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "New York City",
+          "type": "LOCATION"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Twisted Fortune",
+          "type": "DIRECTED_BY",
+          "target": "Victor Varnado"
+        },
+        {
+          "source": "Jim Yoakum",
+          "type": "MEMBER_OF",
+          "target": "Monty Python"
+        }
+      ],
+      "dropped": [
+        [
+          "Twisted Fortune",
+          "CREATED",
+          "Jim Yoakum",
+          "source is WORK, expected ORGANIZATION/PERSON"
+        ],
+        [
+          "Twisted Fortune",
+          "CREATED",
+          "Paul Sapiano",
+          "source is WORK, expected ORGANIZATION/PERSON"
+        ],
+        [
+          "Twisted Fortune",
+          "RELEASED_IN",
+          "2007",
+          "target not in entity list"
+        ],
+        [
+          "Twisted Fortune",
+          "LOCATED_IN",
+          "New York City",
+          "source is WORK, expected EVENT/LOCATION/ORGANIZATION"
+        ],
+        [
+          "Twisted Fortune",
+          "PART_OF",
+          "Mad TV",
+          "target not in entity list"
+        ],
+        [
+          "Jordan Peele",
+          "PART_OF",
+          "Mad TV",
+          "target not in entity list"
+        ],
+        [
+          "Jim Yoakum",
+          "FOUNDED_BY",
+          "Monty Python",
+          "source is PERSON, expected ORGANIZATION"
+        ],
+        [
+          "Jim Yoakum",
+          "FOUNDED_BY",
+          "Graham Chapman",
+          "source is PERSON, expected ORGANIZATION"
+        ],
+        [
+          "Twisted Fortune",
+          "BORN_ON",
+          "2007",
+          "target not in entity list"
+        ],
+        [
+          "Twisted Fortune",
+          "DIED_ON",
+          "2007",
+          "target not in entity list"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "2703b53f7a336322",
+      "title": "Charlie Murphy",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 4.74,
+      "error": null,
+      "entities": [
+        {
+          "name": "Charles Quinton Murphy",
+          "type": "PERSON"
+        },
+        {
+          "name": "Comedy Central",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Chappelle's Show",
+          "type": "WORK"
+        },
+        {
+          "name": "Eddie Murphy",
+          "type": "PERSON"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Charles Quinton Murphy",
+          "type": "MEMBER_OF",
+          "target": "Comedy Central"
+        },
+        {
+          "source": "Eddie Murphy",
+          "type": "SPOUSE_OF",
+          "target": "Charles Quinton Murphy"
+        }
+      ],
+      "dropped": [
+        [
+          "Charles Quinton Murphy",
+          "PART_OF",
+          "Chappelle's Show",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "5649fd679ffc43fd",
+      "title": "Bill Dudman",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 9.11,
+      "error": null,
+      "entities": [
+        {
+          "name": "Dudman",
+          "type": "PERSON"
+        },
+        {
+          "name": "King's College, Taunton",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "University of Hull",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Lincoln Theological College",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Royal Navy",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Shiregreen",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Wombwell",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Frodingham",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Bishop of Lincoln",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Lincoln Cathedral",
+          "type": "LOCATION"
+        }
+      ],
+      "relations": [],
+      "dropped": [
+        [
+          "Dudman",
+          "PART_OF",
+          "Royal Navy",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Dudman",
+          "CREATED",
+          "Deacon",
+          "target not in entity list"
+        ],
+        [
+          "Dudman",
+          "CREATED",
+          "Priest",
+          "target not in entity list"
+        ],
+        [
+          "Dudman",
+          "PART_OF",
+          "Bishop of Lincoln",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Dudman",
+          "PART_OF",
+          "Lincoln Cathedral",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "63c108711b2b1b6a",
+      "title": "Frodingham, Lincolnshire",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 2.41,
+      "error": null,
+      "entities": [
+        {
+          "name": "Froding:ham",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Lincolnshire",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Scunthorpe",
+          "type": "LOCATION"
+        },
+        {
+          "name": "North Lincolnshire",
+          "type": "LOCATION"
+        }
+      ],
+      "relations": [],
+      "dropped": []
+    },
+    {
+      "chunk_id": "435b5d845245e79d",
+      "title": "The Hungry Hustlerz: Starvation Is Motivation",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 2.42,
+      "error": null,
+      "entities": [
+        {
+          "name": "The Hungry Hustlerz: Starvation Is Motivation",
+          "type": "WORK"
+        },
+        {
+          "name": "Afroman",
+          "type": "PERSON"
+        }
+      ],
+      "relations": [],
+      "dropped": [
+        [
+          "The Hungry Hust: Starvation Is Motivation",
+          "CREATED",
+          "Afroman",
+          "source not in entity list"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "995000006953b301",
+      "title": "Afroman",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 7.93,
+      "error": null,
+      "entities": [
+        {
+          "name": "Joseph Edgar Foreman",
+          "type": "PERSON"
+        },
+        {
+          "name": "Afroman",
+          "type": "PERSON"
+        },
+        {
+          "name": "American rapper and musician",
+          "type": "WORK"
+        },
+        {
+          "name": "Because I Got High",
+          "type": "WORK"
+        },
+        {
+          "name": "2002",
+          "type": "DATE"
+        },
+        {
+          "name": "Grammy award",
+          "type": "EVENT"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Joseph Edgar Foreman",
+          "type": "SPOUSE_OF",
+          "target": "Afroman"
+        }
+      ],
+      "dropped": [
+        [
+          "Joseph Edgar Foreman",
+          "BORN_ON",
+          "July 28, 1974",
+          "target not in entity list"
+        ],
+        [
+          "Joseph Edgar Foreman",
+          "PART_OF",
+          "American rapper and musician",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Joseph Edgar Foreman",
+          "RELEASED_IN",
+          "Because I Got High",
+          "source is PERSON, expected EVENT/WORK"
+        ],
+        [
+          "Joseph Edgar Foreman",
+          "FOUNDED_BY",
+          "2002",
+          "source is PERSON, expected ORGANIZATION"
+        ],
+        [
+          "Joseph Edgar Foreman",
+          "PART_OF",
+          "Grammy award",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "5098f71d4260259b",
+      "title": "Twelfth United States Army Group",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 5.07,
+      "error": null,
+      "entities": [
+        {
+          "name": "The Twelfth United States Army Group",
+          "type": "WORK"
+        },
+        {
+          "name": "General Omar Bradley",
+          "type": "PERSON"
+        },
+        {
+          "name": "London",
+          "type": "LOCATION"
+        },
+        {
+          "name": "14 July 1: 1944",
+          "type": "DATE"
+        }
+      ],
+      "relations": [
+        {
+          "source": "The Twelfth United States Army Group",
+          "type": "DIRECTED_BY",
+          "target": "General Omar Bradley"
+        }
+      ],
+      "dropped": [
+        [
+          "The Twelfth United States Army Group",
+          "CREATED",
+          "London",
+          "source is WORK, expected ORGANIZATION/PERSON"
+        ],
+        [
+          "The Twelfth United States Army Group",
+          "RELEASED_IN",
+          "14 July 1944",
+          "target not in entity list"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "9d2f4e3662a1365d",
+      "title": "Omar Bradley",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 8.76,
+      "error": null,
+      "entities": [
+        {
+          "name": "Omar Nelson Bradley",
+          "type": "PERSON"
+        },
+        {
+          "name": "United States Army",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "World War II",
+          "type": "EVENT"
+        },
+        {
+          "name": "Korean War",
+          "type": "EVENT"
+        },
+        {
+          "name": "Joint Chiefs of Staff",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "February 12, 1:893",
+          "type": "DATE"
+        },
+        {
+          "name": "April 8, 1981",
+          "type": "DATE"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Omar Nelson Bradley",
+          "type": "DIED_ON",
+          "target": "April 8, 1981"
+        },
+        {
+          "source": "United States Army",
+          "type": "PART_OF",
+          "target": "World War II"
+        }
+      ],
+      "dropped": [
+        [
+          "Omar Nelson Bradley",
+          "BORN_ON",
+          "February 12, 1893",
+          "target not in entity list"
+        ],
+        [
+          "Omar Nelson Bradley",
+          "PART_OF",
+          "World War II",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Omar Nelson Bradley",
+          "PART_OF",
+          "Korean War",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Omar Nelson Bradley",
+          "FOUNDED_BY",
+          "Joint Chiefs of Staff",
+          "source is PERSON, expected ORGANIZATION"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "b4463eab4ee7d918",
+      "title": "Lyman Sherwood",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 6.75,
+      "error": null,
+      "entities": [
+        {
+          "name": "Lyman Sherwood",
+          "type": "PERSON"
+        },
+        {
+          "name": "Hoosick",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Rensselaer County",
+          "type": "LOCATION"
+        },
+        {
+          "name": "New York",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Lyons",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Wayne County",
+          "type": "LOCATION"
+        }
+      ],
+      "relations": [],
+      "dropped": [
+        [
+          "Lyman Sherwood",
+          "BORN_ON",
+          "August 5, 1802",
+          "target not in entity list"
+        ],
+        [
+          "Lyman Sherwood",
+          "DIED_ON",
+          "September 2, 1865",
+          "target not in entity list"
+        ],
+        [
+          "Lyman Sherwood",
+          "BORN_IN",
+          "Hoosick, Rensselaer County, New York",
+          "target not in entity list"
+        ],
+        [
+          "Lyman Sherwood",
+          "DIED_IN",
+          "Lyons, Wayne County, New York",
+          "target not in entity list"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "6e9e292fb0854625",
+      "title": "Hoosick, New York",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 2.33,
+      "error": null,
+      "entities": [
+        {
+          "name": "Hoosick",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Rensselaer County",
+          "type": "LOCATION"
+        },
+        {
+          "name": "New York",
+          "type": "LOCATION"
+        },
+        {
+          "name": "United States",
+          "type": "LOCATION"
+        }
+      ],
+      "relations": [],
+      "dropped": []
+    },
+    {
+      "chunk_id": "58d7434a2b6e1683",
+      "title": "Robert Holding",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 11.05,
+      "error": null,
+      "entities": [
+        {
+          "name": "Robert Earl Holding",
+          "type": "PERSON"
+        },
+        {
+          "name": "Sinclair Oil Corporation",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Little America Hotels",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Grand America Hotel",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Westgate Hotel",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Sun Valley",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Snowbasin",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Ogden",
+          "type": "LOCATION"
+        },
+        {
+          "name": "San Diego",
+          "type": "LOCATION"
+        },
+        {
+          "name": "California",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Idaho",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Georg Hochfilzer",
+          "type": "PERSON"
+        }
+      ],
+      "relations": [],
+      "dropped": [
+        [
+          "Robert Earl Holding",
+          "CREATED",
+          "Sinclair Oil Corporation",
+          "target is ORGANIZATION, expected WORK"
+        ],
+        [
+          "Robert Earl Holding",
+          "CREATED",
+          "Little America Hotels",
+          "target is ORGANIZATION, expected WORK"
+        ],
+        [
+          "Robert Earl Holding",
+          "CREATED",
+          "Grand America Hotel",
+          "target is ORGANIZATION, expected WORK"
+        ],
+        [
+          "Robert Earl Holding",
+          "CREATED",
+          "Westgate Hotel",
+          "target is ORGANIZATION, expected WORK"
+        ],
+        [
+          "Robert Earl Holding",
+          "PART_OF",
+          "Sun Valley",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Robert Earl Holding",
+          "PART_OF",
+          "Snowbasin",
+          "source is PERSON, expected EVENT/LOCATION/ORGANIZATION/WORK"
+        ],
+        [
+          "Westgate Hotel",
+          "DIRECTED_BY",
+          "Georg Hochfilzer",
+          "source is ORGANIZATION, expected WORK"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "094252ac7628183d",
+      "title": "Sinclair Oil Corporation",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 6.09,
+      "error": null,
+      "entities": [
+        {
+          "name": "Sinclair Oil Corporation",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Harry F. Sinclair",
+          "type": "PERSON"
+        },
+        {
+          "name": "May 1, 1.1916",
+          "type": "DATE"
+        },
+        {
+          "name": "New York",
+          "type": "LOCATION"
+        },
+        {
+          "name": "Wyoming",
+          "type": "LOCATION"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Sinclair Oil Corporation",
+          "type": "FOUNDED_BY",
+          "target": "Harry F. Sinclair"
+        },
+        {
+          "source": "Sinclair Oil Corporation",
+          "type": "LOCATED_IN",
+          "target": "New York"
+        },
+        {
+          "source": "Sinclair Oil Corporation",
+          "type": "LOCATED_IN",
+          "target": "Wyoming"
+        }
+      ],
+      "dropped": [
+        [
+          "Sinclair Oil Corporation",
+          "BORN_ON",
+          "May 1, 1.1916",
+          "source is ORGANIZATION, expected PERSON"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "16270d521986fc8e",
+      "title": "On the Radio (Regina Spektor song)",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 5.04,
+      "error": null,
+      "entities": [
+        {
+          "name": "On the Radio",
+          "type": "WORK"
+        },
+        {
+          "name": "Regina Spektor",
+          "type": "PERSON"
+        },
+        {
+          "name": "Begin to Hope",
+          "type": "WORK"
+        },
+        {
+          "name": "Guns N' Roses",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "November Rain",
+          "type": "WORK"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Regina Spektor",
+          "type": "CREATED",
+          "target": "Begin to Hope"
+        }
+      ],
+      "dropped": [
+        [
+          "On the Radio",
+          "RELEASED_IN",
+          "Regina Spektor",
+          "target is PERSON, expected DATE/LOCATION"
+        ],
+        [
+          "November Rain",
+          "CREATED",
+          "Guns N' Roses",
+          "source is WORK, expected ORGANIZATION/PERSON"
+        ]
+      ]
+    },
+    {
+      "chunk_id": "b2a216f9a3174473",
+      "title": "November Rain",
+      "ok": true,
+      "attempts": 1,
+      "elapsed_s": 5.32,
+      "error": null,
+      "entities": [
+        {
+          "name": "November Rain",
+          "type": "WORK"
+        },
+        {
+          "name": "Guns N' Roses",
+          "type": "ORGANIZATION"
+        },
+        {
+          "name": "Axl Rose",
+          "type": "PERSON"
+        },
+        {
+          "name": "Use Your Illusion I",
+          "type": "WORK"
+        }
+      ],
+      "relations": [
+        {
+          "source": "Guns N' Roses",
+          "type": "CREATED",
+          "target": "November Rain"
+        },
+        {
+          "source": "Guns N' Roses",
+          "type": "PART_OF",
+          "target": "Use Your Illusion I"
+        }
+      ],
+      "dropped": [
+        [
+          "November Rain",
+          "RELEASED_IN",
+          "1992",
+          "target not in entity list"
+        ],
+        [
+          "Axl Rose",
+          "DIRECTED_BY",
+          "November Rain",
+          "source is PERSON, expected WORK"
+        ]
+      ]
+    }
+  ]
+}

@@ -62,6 +62,14 @@ on PATH and violates langchain-neo4j's `<3.15` cap (ADR-0003).
   is the slow oracle the fast path is tested against; never use it in the pipeline.
 - **Every eval run records a corpus fingerprint.** If two runs disagree, check the fingerprints
   in `results/*.meta.json` before blaming the code.
+- **Ollama needs perf flags, and they do not survive a reboot.** `make ollama` sets
+  OLLAMA_FLASH_ATTENTION / KV_CACHE_TYPE / NUM_PARALLEL. Without them extraction is 4x slower.
+- **Always bound `num_predict` on any batch LLM call.** One unbounded chunk ran away for 38
+  minutes during Phase 2 while its neighbours averaged 29s.
+- **Extraction model (qwen3:4b) != QA model (qwen3:8b) != judge (qwen3:8b).** Changing the QA
+  model invalidates every number in `results/baseline_*.csv`. See ADR-0006.
+- **Relation precision is ~73%, ESTIMATED by an LLM judge, never measured by a human.**
+  Roughly a quarter of graph edges are wrong. Say so in the README.
 
 ## Stack
 

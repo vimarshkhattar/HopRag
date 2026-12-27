@@ -3,7 +3,7 @@ PY := ./.venv/bin/python
 PIP := ./.venv/bin/pip
 PYTEST := ./.venv/bin/pytest
 
-.PHONY: help install up down logs test test-unit health clean reset-db ingest eval
+.PHONY: help install up down logs test test-unit health clean reset-db ingest eval bakeoff handcheck extract ollama
 
 help:
 	@echo "install   Install pinned deps into .venv"
@@ -15,6 +15,10 @@ help:
 	@echo "test-unit Run only tests that need no services"
 	@echo "ingest    Build the HotpotQA corpus and load it into Neo4j"
 	@echo "eval      Run the baseline eval set -> results/*.csv"
+	@echo "ollama    Restart Ollama with the perf flags extraction needs"
+	@echo "bakeoff   Compare extraction models on 30 gold chunks"
+	@echo "handcheck Write results/handcheck.md for manual review"
+	@echo "extract   Full extraction pass (HOURS, resumable)"
 	@echo "reset-db  DESTRUCTIVE: wipe the Neo4j volume"
 
 install:
@@ -46,6 +50,21 @@ ingest:
 
 eval:
 	$(PY) scripts/run_eval.py
+
+ollama:
+	-pkill -f "ollama serve" 2>/dev/null; pkill -f llama-server 2>/dev/null; sleep 2
+	OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 OLLAMA_KEEP_ALIVE=30m \
+	  OLLAMA_NUM_PARALLEL=4 nohup ollama serve > /tmp/ollama.log 2>&1 &
+	@sleep 5 && curl -s http://localhost:11434/api/version && echo " <- ollama ready (flash attn, 4 parallel)"
+
+bakeoff:
+	$(PY) scripts/bakeoff.py
+
+handcheck:
+	$(PY) scripts/extract_sample.py
+
+extract:
+	$(PY) scripts/extract_all.py
 
 test:
 	$(PYTEST)

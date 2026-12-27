@@ -1,0 +1,1127 @@
+{
+  "extraction_model": "qwen3:4b",
+  "judge_model": "qwen3:8b",
+  "summary": {
+    "n": 139,
+    "correct": 89,
+    "wrong": 49,
+    "unclear": 1,
+    "unparseable": 0,
+    "precision_excluding_unclear": 0.6449,
+    "precision_unclear_as_wrong": 0.6403
+  },
+  "verdicts": [
+    {
+      "source": "Royal Flash",
+      "relation": "DIRECTED_BY",
+      "target": "Richard Lester",
+      "title": "Royal Flash (film)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Royal Flash",
+      "relation": "BASED_ON",
+      "target": "Flashman",
+      "title": "Royal Flash (film)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Malcolm McDowell",
+      "relation": "ACTED_IN",
+      "target": "Royal Flash",
+      "title": "Royal Flash (film)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Oliver Reed",
+      "relation": "ACTED_IN",
+      "target": "Royal Flash",
+      "title": "Royal Flash (film)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Alan Bates",
+      "relation": "ACTED_IN",
+      "target": "Royal Flash",
+      "title": "Royal Flash (film)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Florinda Bolkan",
+      "relation": "ACTED_IN",
+      "target": "Royal Flash",
+      "title": "Royal Flash (film)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "George MacDonald Fraser",
+      "relation": "ACTED_IN",
+      "target": "Royal Flash",
+      "title": "Royal Flash (film)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Royal Flash",
+      "relation": "RELEASED_IN",
+      "target": "1975",
+      "title": "Royal Flash (film)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Otto Eduard Leopold, Prince of Bismarck, Duke of Lauenburg",
+      "relation": "BORN_ON",
+      "target": "1 April 1815",
+      "title": "Otto von Bismarck",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Otto Eduard Leopold, Prince of Bismarck, Duke of Lauenburg",
+      "relation": "DIED_ON",
+      "target": "30 July 1898",
+      "title": "Otto von Bismarck",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Otto Eduard Leopold, Prince of Bismarck, Duke of Lauenburg",
+      "relation": "ACTED_IN",
+      "target": "German Empire",
+      "title": "Otto von Bismarck",
+      "verdict": "UNCLEAR",
+      "raw": "UNCLEAR"
+    },
+    {
+      "source": "Eric Hobsbawm",
+      "relation": "SPOUSE_OF",
+      "target": "Otto Eduard Leopold, Prince of Bismarck, Duke of Lauenburg",
+      "title": "Otto von Bismarck",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "First World War",
+      "relation": "PART_OF",
+      "target": "German Empire",
+      "title": "Otto von Bismarck",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Pacific Edge Voices",
+      "relation": "MEMBER_OF",
+      "target": "The Pacific Mozart Ensemble (PME)",
+      "title": "Pacific Mozart Ensemble",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Dave Brubeck",
+      "relation": "MEMBER_OF",
+      "target": "Pacific Edge Voices",
+      "title": "Pacific Mozart Ensemble",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Meredith Monk",
+      "relation": "MEMBER_OF",
+      "target": "Pacific Edge Voices",
+      "title": "Pacific Mozart Ensemble",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Kent Nagano",
+      "relation": "MEMBER_OF",
+      "target": "Pacific Edge Voices",
+      "title": "Pacific Mozart Ensemble",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Sufjan Stevens",
+      "relation": "MEMBER_OF",
+      "target": "Pacific Edge Voices",
+      "title": "Pacific Mozart Ensemble",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Kurt Julian Weill",
+      "relation": "BORN_ON",
+      "target": "March 2, 1900",
+      "title": "Kurt Weill",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Kurt Julian Weill",
+      "relation": "DIED_ON",
+      "target": "April 3, 1950",
+      "title": "Kurt Weill",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Kurt Julian Weill",
+      "relation": "NATIONALITY",
+      "target": "German",
+      "title": "Kurt Weill",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Kurt Julian Weill",
+      "relation": "ACTED_IN",
+      "target": "The Threepenny Opera",
+      "title": "Kurt Weill",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Kurt Julian Weill",
+      "relation": "ACTED_IN",
+      "target": "Mack the Knife",
+      "title": "Kurt Weill",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Bertolt Brecht",
+      "relation": "SPOUSE_OF",
+      "target": "Kurt Julian Weill",
+      "title": "Kurt Weill",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Kurt Julian Weill",
+      "relation": "CREATED",
+      "target": "The Threepenny Opera",
+      "title": "Kurt Weill",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Kurt Julian Weill",
+      "relation": "CREATED",
+      "target": "Mack the Knife",
+      "title": "Kurt Weill",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Kurt Julian Weill",
+      "relation": "BORN_IN",
+      "target": "German",
+      "title": "Kurt Weill",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Kurt Julian Weill",
+      "relation": "DIED_IN",
+      "target": "United States",
+      "title": "Kurt Weill",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Kurt Julian Weill",
+      "relation": "NATIONALITY",
+      "target": "United States",
+      "title": "Kurt Weill",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Kurt Julian Weill",
+      "relation": "BORN_ON",
+      "target": "August 27, 1943",
+      "title": "Kurt Weill",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Kurt Julian Weill",
+      "relation": "DIED_ON",
+      "target": "August 27, 1943",
+      "title": "Kurt Weill",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Believe",
+      "relation": "DIRECTED_BY",
+      "target": "Jai McDowall",
+      "title": "Believe (Jai McDowall album)",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Believe",
+      "relation": "RELEASED_IN",
+      "target": "9 December 2011",
+      "title": "Believe (Jai McDowall album)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Sony Music",
+      "relation": "CREATED",
+      "target": "Believe",
+      "title": "Believe (Jai McDowall album)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Syco Music",
+      "relation": "CREATED",
+      "target": "Believe",
+      "title": "Believe (Jai McDowall album)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "With or Without You",
+      "relation": "PART_OF",
+      "target": "Daybreak",
+      "title": "Believe (Jai McDowall album)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "U2",
+      "relation": "CREATED",
+      "target": "The Joshua Tree",
+      "title": "With or Without You",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "The Joshua Tree",
+      "relation": "RELEASED_IN",
+      "target": "1987",
+      "title": "With or Without You",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "The Joshua Tree",
+      "relation": "RELEASED_IN",
+      "target": "16 March 1987",
+      "title": "With or Without You",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "With or Without You",
+      "relation": "PART_OF",
+      "target": "The Joshua Tree",
+      "title": "With or Without You",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Billboard",
+      "relation": "PART_OF",
+      "target": "United States",
+      "title": "With or Without You",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "RPM",
+      "relation": "PART_OF",
+      "target": "Canada",
+      "title": "With or Without You",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Lake Louisvilla",
+      "relation": "LOCATED_IN",
+      "target": "Louisville",
+      "title": "Lake Louisvilla, Louisville",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Lake Louisvilla",
+      "relation": "LOCATED_IN",
+      "target": "Kentucky",
+      "title": "Lake Louisvilla, Louisville",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Lake Louisvilla",
+      "relation": "LOCATED_IN",
+      "target": "Oldham County",
+      "title": "Lake Louisvilla, Louisville",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Lake Louisvilla",
+      "relation": "LOCATED_IN",
+      "target": "Westport Road",
+      "title": "Lake Louisvilla, Louisville",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Lake Louisvilla",
+      "relation": "LOCATED_IN",
+      "target": "KY 22",
+      "title": "Lake Louisvilla, Louisville",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Oldham County",
+      "relation": "LOCATED_IN",
+      "target": "Kentucky",
+      "title": "Oldham County, Kentucky",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Colonel William Oldham",
+      "relation": "NATIONALITY",
+      "target": "Oldham County",
+      "title": "Oldham County, Kentucky",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Oldham County",
+      "relation": "PART_OF",
+      "target": "Kentucky",
+      "title": "Oldham County, Kentucky",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "The City of Salisbury",
+      "relation": "LOCATED_IN",
+      "target": "Adelaide",
+      "title": "City of Salisbury",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "The City of Salisbury",
+      "relation": "LOCATED_IN",
+      "target": "South Australia",
+      "title": "City of Salisbury",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "The City of Salisbury",
+      "relation": "PART_OF",
+      "target": "Salisbury central business district",
+      "title": "City of Salisbury",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "The City of Salisbury",
+      "relation": "PART_OF",
+      "target": "Adelaide",
+      "title": "City of Salisbury",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "The City of Salisbury",
+      "relation": "PART_OF",
+      "target": "South Australia",
+      "title": "City of Salisbury",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Blackadder's Christmas Carol",
+      "relation": "PART_OF",
+      "target": "Blackadder",
+      "title": "Blackadder's Christmas Carol",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Blackadder's Christmas Carol",
+      "relation": "BASED_ON",
+      "target": "A Christmas Carol",
+      "title": "Blackadder's Christmas Carol",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Blackadder the Third",
+      "relation": "RELEASED_IN",
+      "target": "23 December 1988",
+      "title": "Blackadder's Christmas Carol",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Blackadder Goes Forth",
+      "relation": "RELEASED_IN",
+      "target": "23 December 1988",
+      "title": "Blackadder's Christmas Carol",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Hugh Laurie",
+      "relation": "ACTED_IN",
+      "target": "Blackadder's Christmas Carol",
+      "title": "Blackadder's Christmas Carol",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "BBC",
+      "relation": "MEMBER_OF",
+      "target": "BBC1",
+      "title": "Blackadder's Christmas Carol",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "BBC1",
+      "relation": "MEMBER_OF",
+      "target": "BBC",
+      "title": "Blackadder's Christmas Carol",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Blackadder's Christmas Carol",
+      "relation": "RELEASED_IN",
+      "target": "23 December 1988",
+      "title": "Blackadder's Christmas Carol",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "James Hugh Calum Laurie",
+      "relation": "BORN_ON",
+      "target": "11 June 1959",
+      "title": "Hugh Laurie",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "James Hugh Calum Laurie",
+      "relation": "NATIONALITY",
+      "target": "English",
+      "title": "Hugh Laurie",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Thomas Fitch",
+      "relation": "BORN_ON",
+      "target": "January 27, 1838",
+      "title": "Thomas Fitch (politician)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Thomas Fitch",
+      "relation": "DIED_ON",
+      "target": "November 12, 1923",
+      "title": "Thomas Fitch (politician)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Thomas Fitch",
+      "relation": "NATIONALITY",
+      "target": "American",
+      "title": "Thomas Fitch (politician)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Thomas Fitch",
+      "relation": "MEMBER_OF",
+      "target": "The Church of Jesus Christ of Latter-day Saints",
+      "title": "Thomas Fitch (politician)",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "The Church of Jesus Christ of Latter-day Saints",
+      "relation": "LOCATED_IN",
+      "target": "O.K. Corral",
+      "title": "Thomas Fitch (politician)",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "John Henry \"Doc\" Holliday",
+      "relation": "BORN_ON",
+      "target": "August 14, 1851",
+      "title": "Doc Holliday",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "John Henry \"Doc\" Holliday",
+      "relation": "DIED_ON",
+      "target": "November 8, 1887",
+      "title": "Doc Holliday",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "John Henry \"Doc\" Holliday",
+      "relation": "SPOUSE_OF",
+      "target": "Wyatt Earp",
+      "title": "Doc Holliday",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Gunfight at the O.K. Corral",
+      "relation": "PART_OF",
+      "target": "O.K. Corral",
+      "title": "Doc Holliday",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Vaisakhi List",
+      "relation": "DIRECTED_BY",
+      "target": "Smeep Kang",
+      "title": "Vaisakhi List",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Vaisakhi List",
+      "relation": "RELEASED_IN",
+      "target": "2016",
+      "title": "Vaisakhi List",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Vaisakhi List",
+      "relation": "RELEASED_IN",
+      "target": "22 April 2016",
+      "title": "Vaisakhi List",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Jimmy Shergill",
+      "relation": "ACTED_IN",
+      "target": "Vaisakhi List",
+      "title": "Vaisakhi List",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Shruti Sodhi",
+      "relation": "ACTED_IN",
+      "target": "Vaisakhi List",
+      "title": "Vaisakhi List",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Sunil Grover",
+      "relation": "ACTED_IN",
+      "target": "Vaisakhi List",
+      "title": "Vaisakhi List",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Sunil Grover",
+      "relation": "BORN_ON",
+      "target": "3 August 1977",
+      "title": "Sunil Grover",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Sunil Grover",
+      "relation": "ACTED_IN",
+      "target": "The Kapil Sharma Show",
+      "title": "Sunil Grover",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Sunil Grover",
+      "relation": "ACTED_IN",
+      "target": "Kapil Show",
+      "title": "Sunil Grover",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Sunil Grover",
+      "relation": "ACTED_IN",
+      "target": "Gutthi",
+      "title": "Sunil Grover",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Sunil Grover",
+      "relation": "ACTED_IN",
+      "target": "Dr. Mashoor Gulati",
+      "title": "Sunil Grover",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Sunil Grover",
+      "relation": "ACTED_IN",
+      "target": "Rinku bhabhi",
+      "title": "Sunil Grover",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Twisted Fortune",
+      "relation": "DIRECTED_BY",
+      "target": "Victor Varnado",
+      "title": "Twisted Fortune",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Twisted Fortune",
+      "relation": "RELEASED_IN",
+      "target": "2007",
+      "title": "Twisted Fortune",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Charlie Murphy",
+      "relation": "ACTED_IN",
+      "target": "Twisted Fortune",
+      "title": "Twisted Fortune",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Ike Barinholtz",
+      "relation": "ACTED_IN",
+      "target": "Twisted Fortune",
+      "title": "Twisted Fortune",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Jordan Peele",
+      "relation": "ACTED_IN",
+      "target": "Twisted Fortune",
+      "title": "Twisted Fortune",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Carol Alt",
+      "relation": "ACTED_IN",
+      "target": "Twisted Fortune",
+      "title": "Twisted Fortune",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Donnell Rawlings",
+      "relation": "ACTED_IN",
+      "target": "Twisted Fortune",
+      "title": "Twisted Fortune",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Dave Attell",
+      "relation": "ACTED_IN",
+      "target": "Twisted Fortune",
+      "title": "Twisted Fortune",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Davida Williams",
+      "relation": "ACTED_IN",
+      "target": "Twisted Fortune",
+      "title": "Twisted Fortune",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Jim Yoakum",
+      "relation": "ACTED_IN",
+      "target": "Twisted Fortune",
+      "title": "Twisted Fortune",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Jim Yoakum",
+      "relation": "MEMBER_OF",
+      "target": "Monty Python",
+      "title": "Twisted Fortune",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Jim Yoakum",
+      "relation": "CREATED",
+      "target": "Twisted Fortune",
+      "title": "Twisted Fortune",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Paul Sapiano",
+      "relation": "CREATED",
+      "target": "Twisted Fortune",
+      "title": "Twisted Fortune",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Warner Bros.",
+      "relation": "FOUNDED_BY",
+      "target": "Victor Varnado",
+      "title": "Twisted Fortune",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Charles Quinton Murphy",
+      "relation": "BORN_ON",
+      "target": "July 12, 1959",
+      "title": "Charlie Murphy",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Charles Quinton Murphy",
+      "relation": "DIED_ON",
+      "target": "April 12, 2017",
+      "title": "Charlie Murphy",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Charles Quinton Murphy",
+      "relation": "NATIONALITY",
+      "target": "American",
+      "title": "Charlie Murphy",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Charles Quinton Murphy",
+      "relation": "ACTED_IN",
+      "target": "Chappelle's Show",
+      "title": "Charlie Murphy",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Eddie Murphy",
+      "relation": "SPOUSE_OF",
+      "target": "Charles Quinton Murphy",
+      "title": "Charlie Murphy",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Dudman",
+      "relation": "MEMBER_OF",
+      "target": "Royal Navy",
+      "title": "Bill Dudman",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Dudman",
+      "relation": "MEMBER_OF",
+      "target": "Bishop of Lincoln",
+      "title": "Bill Dudman",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Dudman",
+      "relation": "MEMBER_OF",
+      "target": "Lincoln Cathedral",
+      "title": "Bill Dudman",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Frodingham",
+      "relation": "PART_OF",
+      "target": "North Lincolnshire",
+      "title": "Frodingham, Lincolnshire",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Frodingham",
+      "relation": "PART_OF",
+      "target": "Lincolnshire",
+      "title": "Frodingham, Lincolnshire",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Joseph Edgar Foreman",
+      "relation": "ACTED_IN",
+      "target": "Because I Got High",
+      "title": "Afroman",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Because I Got High",
+      "relation": "PART_OF",
+      "target": "Grammy",
+      "title": "Afroman",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Joseph Edgar Foreman",
+      "relation": "SPOUSE_OF",
+      "target": "Afroman",
+      "title": "Afroman",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "The Twelfth United States Army Group",
+      "relation": "FOUNDED_BY",
+      "target": "General Omar Bradley",
+      "title": "Twelfth United States Army Group",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "General of the Army Omar Nelson Bradley",
+      "relation": "BORN_ON",
+      "target": "February 12, 1893",
+      "title": "Omar Bradley",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "General of the Army Omar Nelson Bradley",
+      "relation": "DIED_ON",
+      "target": "April 8, 1981",
+      "title": "Omar Bradley",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "General of the Army Omar Nelson Bradley",
+      "relation": "MEMBER_OF",
+      "target": "United States Army",
+      "title": "Omar Bradley",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Lyman Sherwood",
+      "relation": "BORN_ON",
+      "target": "August 5, 1802",
+      "title": "Lyman Sherwood",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Lyman Sherwood",
+      "relation": "DIED_ON",
+      "target": "September 2, 1865",
+      "title": "Lyman Sherwood",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Lyman Sherwood",
+      "relation": "BORN_IN",
+      "target": "Hoosick",
+      "title": "Lyman Sherwood",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Lyman Sherwood",
+      "relation": "DIED_IN",
+      "target": "Lyons",
+      "title": "Lyman Sherwood",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Robert Earl Holding",
+      "relation": "BORN_ON",
+      "target": "November 29, 1926",
+      "title": "Robert Holding",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Robert Earl Holding",
+      "relation": "DIED_ON",
+      "target": "April 19, 2013",
+      "title": "Robert Holding",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Robert Earl Holding",
+      "relation": "ACTED_IN",
+      "target": "Grand America Hotel",
+      "title": "Robert Holding",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Robert Earl Holding",
+      "relation": "ACTED_IN",
+      "target": "Westgate Hotel",
+      "title": "Robert Holding",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Robert Earl Holding",
+      "relation": "MEMBER_OF",
+      "target": "Sinclair Oil Corporation",
+      "title": "Robert Holding",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Robert Earl Holding",
+      "relation": "MEMBER_OF",
+      "target": "Little America Hotels",
+      "title": "Robert Holding",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Westgate Hotel",
+      "relation": "DIRECTED_BY",
+      "target": "Georg Hochfilzer",
+      "title": "Robert Holding",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Sinclair Oil Corporation",
+      "relation": "FOUNDED_BY",
+      "target": "Harry F. Sinclair",
+      "title": "Sinclair Oil Corporation",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Sinclair Oil and Refining Corporation",
+      "relation": "PART_OF",
+      "target": "Sinclair Oil Corporation",
+      "title": "Sinclair Oil Corporation",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Regina Spektor",
+      "relation": "ACTED_IN",
+      "target": "On the Radio",
+      "title": "On the Radio (Regina Spektor song)",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Regina Spektor",
+      "relation": "CREATED",
+      "target": "Begin to Hope",
+      "title": "On the Radio (Regina Spektor song)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "November Rain",
+      "relation": "PART_OF",
+      "target": "Guns N' Roses",
+      "title": "On the Radio (Regina Spektor song)",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "November Rain",
+      "relation": "DIRECTED_BY",
+      "target": "Axl Rose",
+      "title": "November Rain",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "November Rain",
+      "relation": "RELEASED_IN",
+      "target": "1992",
+      "title": "November Rain",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Use Your Illusion I",
+      "relation": "RELEASED_IN",
+      "target": "1991",
+      "title": "November Rain",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Axl Rose",
+      "relation": "ACTED_IN",
+      "target": "November Rain",
+      "title": "November Rain",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    },
+    {
+      "source": "Guns N' Roses",
+      "relation": "CREATED",
+      "target": "November Rain",
+      "title": "November Rain",
+      "verdict": "CORRECT",
+      "raw": "CORRECT"
+    },
+    {
+      "source": "Guns N' Roses",
+      "relation": "CREATED",
+      "target": "Use Your Illusion I",
+      "title": "November Rain",
+      "verdict": "WRONG",
+      "raw": "WRONG"
+    }
+  ]
+}
