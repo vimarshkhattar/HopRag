@@ -16,10 +16,11 @@ extended with a trained PyTorch reranker and a LangGraph multi-hop agent.
 | 5 | Over-fetch 50 from HNSW, truncate to top-k. | [0005](docs/adr/0005-ann-overfetch.md) |
 | 6 | Extraction schema shaped by measurement; qwen3:4b extracts, qwen3:8b judges. | [0006](docs/adr/0006-extraction-schema-and-model.md) |
 | 7 | Type-aware entity resolution; generic entities flagged not deleted. | [0007](docs/adr/0007-entity-resolution.md) |
-| 8 | Local Ollama only, zero paid API spend. Carried over from VaultRAG. | pending ADR-0008 |
-| 9 | Hard checkpoint after Phase 5 — ship README + results table + tag v0.1 before Phases 6–8. | pending ADR-0009 |
+| 8 | Graph shape; REL type as property; 1-hop default. | [0008](docs/adr/0008-graph-shape-and-the-value-of-relations.md) |
+| 9 | Local Ollama only, zero paid API spend. Carried over from VaultRAG. | pending ADR-0009 |
+| 10 | Hard checkpoint after Phase 5 — ship README + results table + tag v0.1 before Phases 6–8. | pending ADR-0010 |
 
-Decision 8 carries a new risk under this scope: see ADR-0001 Consequences. Extraction quality
+Decision 9 carries a new risk under this scope: see ADR-0001 Consequences. Extraction quality
 gates the whole graph, and small local models adhere to JSON schemas less reliably than frontier
 APIs. Phase 2 measures this before we commit to it.
 

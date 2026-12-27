@@ -1,7 +1,7 @@
 # Project status
 
 **Project:** HopRAG — GraphRAG for multi-hop QA
-**Current phase:** Phase 3 (Entity resolution) — ✅ **COMPLETE** · Phase 4 (Load graph) — next
+**Current phase:** Phase 4 (Load graph) — ✅ **COMPLETE** · Phase 5 (Hybrid retrieval) — next
 **Last updated:** 2026-12-27 (Phase 2 complete)
 
 ## Done
@@ -13,6 +13,28 @@
 - ADR-0003 Python pinned to 3.14, venv built by absolute path.
 - Phase 0 scaffolding written: docker-compose, Makefile, pinned deps, config/db/llm/schema/health
   modules, 9 tests.
+
+## Phase 4 graph — MEASURED 2026-12-28
+
+10,907 entities (18 generic) · 1,491 chunks · 15,222 MENTIONS · 8,501 REL ·
+0 orphans · load 7.9s.
+
+### Traversal reaches the partner gold chunk (119 bridge questions)
+
+| path | top-10 | top-20 |
+| --- | --- | --- |
+| shared entity only (0 hops) | 79% | **82%** |
+| REL 1 hop only | 77% | 79% |
+| REL 0..2 hops | 73% | 82% |
+
+**⚠️ Relation edges add 2 of 119 questions (1.7%) over plain entity
+co-mention.** Nearly all bridging comes from two chunks mentioning the same
+entity — which needed only entity extraction, not the relation extraction that
+dominated Phase 2's compute. Two hops are *worse* than one at top-10.
+
+This measures reachability, not answer quality. Phase 5 must run an ablation
+(triples vs no triples) to decide whether relations earn their keep at all.
+See ADR-0008.
 
 ## Phase 3 entity resolution — MEASURED 2026-12-27
 
