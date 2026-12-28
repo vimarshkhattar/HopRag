@@ -33,3 +33,7 @@ results/scratch/
 .DS_Store
 .idea/
 .vscode/
+
+# Fine-tuned checkpoints — regenerable via `make train-reranker`
+models/
+data/reranker/

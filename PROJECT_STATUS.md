@@ -1,7 +1,7 @@
 # Project status
 
 **Project:** HopRAG — GraphRAG for multi-hop QA
-**Current phase:** Phase 5 (Hybrid retrieval) — ✅ **COMPLETE** · ⛳ **v0.1 CHECKPOINT DUE** before Phase 6
+**Current phase:** Phase 6 (Fine-tuned reranker) — ✅ **COMPLETE** · Phase 7 (LangGraph agent) — next
 **Last updated:** 2026-12-27 (Phase 2 complete)
 
 ## Done
@@ -13,6 +13,27 @@
 - ADR-0003 Python pinned to 3.14, venv built by absolute path.
 - Phase 0 scaffolding written: docker-compose, Makefile, pinned deps, config/db/llm/schema/health
   modules, 9 tests.
+
+## Phase 6 reranker fine-tune — MEASURED 2026-12-28
+
+96,915 pairs, 2 epochs, **41.9 min on MPS**. Explicit PyTorch loop.
+
+| | off-the-shelf | fine-tuned v2 |
+| --- | --- | --- |
+| recall@2 | 0.7475 | **0.8812** |
+| pairwise vs own distractors | 0.8749 | **0.9741** |
+| pairwise vs corpus negatives | 0.9981 | 0.9980 |
+| **end-to-end EM** | 0.427 | **0.460** |
+| **end-to-end F1** | 0.515 | **0.572** |
+| end-to-end SF recall | 0.843 | **0.900** |
+| bridge F1 | 0.518 | **0.576** |
+
+**Attempt 1 failed instructively:** trained on only the question's own
+distractors, it beat the baseline by 16 points on recall@2 and made the system
+**12 points worse** on EM (0.427 → 0.307). It had learned "nationality question
+→ person-biography paragraph is gold" and ranked Hugh Laurie above the answer.
+The held-out eval could not see it because it used the same 2-gold-among-10
+structure as training. Corpus-wide negatives fixed it. See ADR-0010.
 
 ## Phase 5 hybrid retrieval — MEASURED 2026-12-28
 

@@ -1,0 +1,35 @@
+{
+  "timestamp_utc": "20261228-075107",
+  "git_sha": "a77ca89",
+  "n": 150,
+  "k": 5,
+  "corpus": {
+    "n_chunks": 1491,
+    "fingerprint": "79d6e030fbacbadb"
+  },
+  "arms": {
+    "E": {
+      "label": "+rel1+triples",
+      "csv": "ablation_E_20261228-075107.csv",
+      "wall_clock_s": 542.8,
+      "overall": {
+        "n": 150,
+        "em": 0.46,
+        "f1": 0.5719,
+        "sf": 0.9
+      },
+      "bridge": {
+        "n": 121,
+        "em": 0.4463,
+        "f1": 0.5755,
+        "sf": 0.876
+      },
+      "comparison": {
+        "n": 29,
+        "em": 0.5172,
+        "f1": 0.5569,
+        "sf": 1.0
+      }
+    }
+  }
+}

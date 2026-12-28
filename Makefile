@@ -3,7 +3,7 @@ PY := ./.venv/bin/python
 PIP := ./.venv/bin/pip
 PYTEST := ./.venv/bin/pytest
 
-.PHONY: help install up down logs test test-unit health clean reset-db ingest eval bakeoff handcheck extract ollama
+.PHONY: help install up down logs test test-unit health clean reset-db ingest eval bakeoff handcheck extract ollama train-reranker
 
 help:
 	@echo "install   Install pinned deps into .venv"
@@ -19,6 +19,7 @@ help:
 	@echo "bakeoff   Compare extraction models on 30 gold chunks"
 	@echo "handcheck Write results/handcheck.md for manual review"
 	@echo "extract   Full extraction pass (HOURS, resumable)"
+	@echo "train-reranker  Fine-tune the cross-encoder (~42 min on MPS)"
 	@echo "reset-db  DESTRUCTIVE: wipe the Neo4j volume"
 
 install:
@@ -65,6 +66,11 @@ handcheck:
 
 extract:
 	$(PY) scripts/extract_all.py
+
+train-reranker:
+	$(PY) scripts/build_training_data.py --questions 6000 --random-negs 8
+	$(PY) scripts/train_reranker.py --epochs 2
+	$(PY) scripts/eval_reranker.py
 
 test:
 	$(PYTEST)
