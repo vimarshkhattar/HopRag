@@ -97,6 +97,12 @@ evaluated on. ([ADR-0011](docs/adr/0011-decomposition-agent-not-shipped.md))
 
 ## Architecture
 
+![Knowledge graph around a single entity](docs/graph.png)
+
+*21 entities and 31 typed relations extracted around one `WORK` entity. The
+relation edges shown here contributed 0 questions to retrieval (ADR-0008) —
+their value was as triples supplied to the generator, which added +7.*
+
 ```mermaid
 flowchart LR
     Q[Question] --> V[Vector search<br/>top-20 · HNSW over-fetch 50]
