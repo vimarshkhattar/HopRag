@@ -1,0 +1,52 @@
+{
+  "timestamp_utc": "20261227-191534",
+  "git_sha": "5968c66",
+  "n": 12,
+  "k": 5,
+  "corpus": {
+    "n_chunks": 1491,
+    "fingerprint": "79d6e030fbacbadb"
+  },
+  "arms": {
+    "A": {
+      "label": "vector",
+      "csv": "ablation_A_20261227-191534.csv",
+      "wall_clock_s": 34.3,
+      "overall": {
+        "n": 12,
+        "em": 0.3333,
+        "f1": 0.4972,
+        "sf": 0.7083
+      },
+      "bridge": {
+        "n": 12,
+        "em": 0.3333,
+        "f1": 0.4972,
+        "sf": 0.7083
+      },
+      "comparison": {
+        "n": 0
+      }
+    },
+    "D": {
+      "label": "+rel1",
+      "csv": "ablation_D_20261227-191534.csv",
+      "wall_clock_s": 32.5,
+      "overall": {
+        "n": 12,
+        "em": 0.4167,
+        "f1": 0.5389,
+        "sf": 0.8333
+      },
+      "bridge": {
+        "n": 12,
+        "em": 0.4167,
+        "f1": 0.5389,
+        "sf": 0.8333
+      },
+      "comparison": {
+        "n": 0
+      }
+    }
+  }
+}

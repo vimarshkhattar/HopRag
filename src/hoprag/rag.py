@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from langchain_ollama import ChatOllama
 
@@ -35,6 +35,27 @@ Context:
 Question: {question}
 Answer:"""
 
+# Same contract as PROMPT, with graph triples added. Triples come FIRST so a
+# model that truncates its attention still sees them, and they are labelled as
+# extracted facts rather than source text -- ~1/3 of them are wrong
+# (ADR-0006), and the chunks remain the authority.
+PROMPT_WITH_TRIPLES = """Answer the question using ONLY the context below.
+
+Known facts extracted from the context (may be incomplete or imperfect):
+{triples}
+
+Rules:
+- Reply with the shortest possible answer span copied from the context.
+- For yes/no questions reply exactly "yes" or "no".
+- If the context does not contain the answer, reply exactly "unknown".
+- No explanation, no punctuation, no full sentences.
+
+Context:
+{context}
+
+Question: {question}
+Answer:"""
+
 _THINK = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 
 
@@ -45,6 +66,9 @@ class RagResult:
     chunks: list[dict]
     retrieval_s: float
     generation_s: float
+    linked_entities: list[str] = field(default_factory=list)
+    n_triples: int = 0
+    n_graph: int = 0
 
     @property
     def retrieved_titles(self) -> list[str]:
@@ -82,6 +106,36 @@ def clean_answer(raw: str) -> str:
 
 def format_context(chunks: list[dict]) -> str:
     return "\n\n".join(f"[{c['title']}] {c['text']}" for c in chunks)
+
+
+def answer_hybrid(question: str, mode: str = "rel1", k: int | None = None,
+                  with_triples: bool = False) -> "RagResult":
+    """Phase 5 answering: hybrid retrieval, optionally with graph triples.
+
+    `mode` and `with_triples` are independent switches so the ablation can
+    attribute any gain to the right component. ADR-0008 found relation edges
+    add only 1.7% retrieval reach, so triples have to earn their place on
+    end-to-end numbers here or be dropped.
+    """
+    from .hybrid import retrieve
+
+    res = retrieve(question, mode=mode, k=k, with_triples=with_triples)
+    t1 = time.perf_counter()
+    if with_triples and res.triples:
+        prompt = PROMPT_WITH_TRIPLES.format(
+            triples="\n".join(f"- {x}" for x in res.triples),
+            context=format_context(res.chunks), question=question)
+    else:
+        prompt = PROMPT.format(context=format_context(res.chunks), question=question)
+    reply = get_chat_model().invoke(prompt)
+
+    out = RagResult(question=question, answer=clean_answer(reply.content),
+                    chunks=res.chunks, retrieval_s=res.retrieval_s,
+                    generation_s=time.perf_counter() - t1)
+    out.linked_entities = res.linked_entities
+    out.n_triples = len(res.triples)
+    out.n_graph = res.n_graph
+    return out
 
 
 def answer(question: str, k: int | None = None) -> RagResult:

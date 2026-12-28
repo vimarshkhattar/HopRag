@@ -85,6 +85,7 @@ class Settings(BaseSettings):
 
     # --- Retrieval ---
     top_k: int = 5
+    reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     # Neo4j's vector index is HNSW -- approximate. Querying it for exactly
     # top_k explores too little of the graph and misses true neighbours:
     # measured sf_recall 0.680 at k=5 vs 0.740 for exact brute force over the

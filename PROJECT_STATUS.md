@@ -1,7 +1,7 @@
 # Project status
 
 **Project:** HopRAG — GraphRAG for multi-hop QA
-**Current phase:** Phase 4 (Load graph) — ✅ **COMPLETE** · Phase 5 (Hybrid retrieval) — next
+**Current phase:** Phase 5 (Hybrid retrieval) — ✅ **COMPLETE** · ⛳ **v0.1 CHECKPOINT DUE** before Phase 6
 **Last updated:** 2026-12-27 (Phase 2 complete)
 
 ## Done
@@ -13,6 +13,26 @@
 - ADR-0003 Python pinned to 3.14, venv built by absolute path.
 - Phase 0 scaffolding written: docker-compose, Makefile, pinned deps, config/db/llm/schema/health
   modules, 9 tests.
+
+## Phase 5 hybrid retrieval — MEASURED 2026-12-28
+
+150 questions, k=5, seed 42. Arm A reproduced the Phase 1 baseline exactly.
+
+| arm | EM | F1 | SF | bridge EM | bridge F1 |
+| --- | --- | --- | --- | --- | --- |
+| A vector (baseline) | 0.300 | 0.378 | 0.740 | 0.265 | 0.359 |
+| B + rerank | 0.360 | 0.458 | 0.823 | 0.339 | 0.453 |
+| C + entity co-mention | 0.380 | 0.479 | 0.833 | 0.355 | 0.469 |
+| D + relation edges | 0.380 | 0.484 | 0.843 | 0.355 | 0.476 |
+| **E + triples (shipped)** | **0.427** | **0.515** | **0.843** | **0.413** | **0.518** |
+
+**End-to-end: EM 0.300 → 0.427 (+42% rel), F1 0.378 → 0.515 (+36% rel).
+Bridge questions: EM 0.265 → 0.413 (+56% rel).**
+
+Attribution — reranker +9 net questions, entity co-mention +3, **relation edges
+0**, **relation triples +7** (with byte-identical retrieval, so purely
+generation-side). The graph's value is as context for the generator, not as a
+retrieval index. See ADR-0009.
 
 ## Phase 4 graph — MEASURED 2026-12-28
 
