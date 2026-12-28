@@ -20,8 +20,8 @@ extended with a trained PyTorch reranker and a LangGraph multi-hop agent.
 | 9 | Hybrid retrieval = vector + rerank + 1-hop + triples (arm E). | [0009](docs/adr/0009-hybrid-retrieval-ablation.md) |
 | 10 | Fine-tuned reranker shipped; corpus-wide negatives required. | [0010](docs/adr/0010-reranker-finetuning.md) |
 | 11 | Decomposition agent built, measured, NOT shipped (18x cost, worse on bridge). | [0011](docs/adr/0011-decomposition-agent-not-shipped.md) |
-| 12 | Local Ollama only, zero paid API spend. Carried over from VaultRAG. | pending ADR-0012 |
-| 13 | Hard checkpoint after Phase 5 — ship README + results table + tag v0.1 before Phases 6–8. | pending ADR-0013 |
+| 12 | Local Ollama only, zero paid API spend. Carried over from VaultRAG. | (no ADR — never revisited) |
+| 13 | Checkpoint shipped; v1.0 tagged after Phase 8. | — |
 
 Decision 12 carries a new risk under this scope: see ADR-0001 Consequences. Extraction quality
 gates the whole graph, and small local models adhere to JSON schemas less reliably than frontier
@@ -121,11 +121,19 @@ agentic decomposition, and no requirement that you can defend each decision. Pha
 entirely additional to the guide, and local inference makes Phase 2 much slower than the
 guide's estimate assumes.
 
-## Resume line (every figure blank until the eval CSV produces it)
+## Resume line — MEASURED 2026-12-28
 
-> Built a GraphRAG system (LangGraph, LangChain, Neo4j, PyTorch) combining knowledge-graph
-> traversal with vector retrieval for multi-hop QA; fine-tuned a cross-encoder reranker on
-> HotpotQA supporting-fact labels, raising multi-hop answer F1 from X to Y and supporting-fact
-> recall by Z points over a vector-only baseline.
+> Built a GraphRAG multi-hop QA system (LangChain, LangGraph, Neo4j, PyTorch) over HotpotQA;
+> fine-tuned a cross-encoder reranker on supporting-fact labels and ablated 7 configurations,
+> raising exact match from 0.300 to 0.460 and bridge-question F1 from 0.359 to 0.575 on a
+> 150-question eval set — and showing the gain came from reranking and LLM-supplied relation
+> triples rather than graph traversal.
 
-Label every number **measured**, **estimated** or **target**. Never ship an unmeasured figure.
+Shorter variant:
+
+> GraphRAG multi-hop QA over HotpotQA (Neo4j, LangChain, PyTorch): exact match 0.300 → 0.460,
+> bridge F1 0.359 → 0.575; ablation showed graph traversal contributed 0 of the gain, and an
+> agentic decomposition loop cost 18x without beating one-shot retrieval.
+
+The original line claimed "knowledge-graph traversal" as the mechanism. The ablation disproved
+that, so the claim changed. Every figure traces to a committed CSV in `results/`.
