@@ -3,7 +3,7 @@ PY := ./.venv/bin/python
 PIP := ./.venv/bin/pip
 PYTEST := ./.venv/bin/pytest
 
-.PHONY: help install up down logs test test-unit health clean reset-db ingest eval bakeoff handcheck extract ollama train-reranker
+.PHONY: help install up down logs test test-unit health clean reset-db ingest eval bakeoff handcheck extract ollama train-reranker agent-eval
 
 help:
 	@echo "install   Install pinned deps into .venv"
@@ -20,6 +20,7 @@ help:
 	@echo "handcheck Write results/handcheck.md for manual review"
 	@echo "extract   Full extraction pass (HOURS, resumable)"
 	@echo "train-reranker  Fine-tune the cross-encoder (~42 min on MPS)"
+	@echo "agent-eval      Decomposition agent vs one-shot (~28 min)"
 	@echo "reset-db  DESTRUCTIVE: wipe the Neo4j volume"
 
 install:
@@ -66,6 +67,9 @@ handcheck:
 
 extract:
 	$(PY) scripts/extract_all.py
+
+agent-eval:
+	$(PY) scripts/run_agent_eval.py --n 150 --max-hops 3
 
 train-reranker:
 	$(PY) scripts/build_training_data.py --questions 6000 --random-negs 8

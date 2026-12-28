@@ -19,10 +19,11 @@ extended with a trained PyTorch reranker and a LangGraph multi-hop agent.
 | 8 | Graph shape; REL type as property; 1-hop default. | [0008](docs/adr/0008-graph-shape-and-the-value-of-relations.md) |
 | 9 | Hybrid retrieval = vector + rerank + 1-hop + triples (arm E). | [0009](docs/adr/0009-hybrid-retrieval-ablation.md) |
 | 10 | Fine-tuned reranker shipped; corpus-wide negatives required. | [0010](docs/adr/0010-reranker-finetuning.md) |
-| 11 | Local Ollama only, zero paid API spend. Carried over from VaultRAG. | pending ADR-0011 |
-| 12 | Hard checkpoint after Phase 5 — ship README + results table + tag v0.1 before Phases 6–8. | pending ADR-0012 |
+| 11 | Decomposition agent built, measured, NOT shipped (18x cost, worse on bridge). | [0011](docs/adr/0011-decomposition-agent-not-shipped.md) |
+| 12 | Local Ollama only, zero paid API spend. Carried over from VaultRAG. | pending ADR-0012 |
+| 13 | Hard checkpoint after Phase 5 — ship README + results table + tag v0.1 before Phases 6–8. | pending ADR-0013 |
 
-Decision 11 carries a new risk under this scope: see ADR-0001 Consequences. Extraction quality
+Decision 12 carries a new risk under this scope: see ADR-0001 Consequences. Extraction quality
 gates the whole graph, and small local models adhere to JSON schemas less reliably than frontier
 APIs. Phase 2 measures this before we commit to it.
 

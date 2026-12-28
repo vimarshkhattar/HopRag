@@ -1,7 +1,7 @@
 # Project status
 
 **Project:** HopRAG — GraphRAG for multi-hop QA
-**Current phase:** Phase 6 (Fine-tuned reranker) — ✅ **COMPLETE** · Phase 7 (LangGraph agent) — next
+**Current phase:** Phase 7 (LangGraph agent) — ✅ **COMPLETE, not shipped** · Phase 8 (final eval + README) — next
 **Last updated:** 2026-12-27 (Phase 2 complete)
 
 ## Done
@@ -13,6 +13,23 @@
 - ADR-0003 Python pinned to 3.14, venv built by absolute path.
 - Phase 0 scaffolding written: docker-compose, Makefile, pinned deps, config/db/llm/schema/health
   modules, 9 tests.
+
+## Phase 7 decomposition agent — MEASURED 2026-12-28, NOT SHIPPED
+
+| split | metric | one-shot | agent |
+| --- | --- | --- | --- |
+| all | EM | 0.4600 | 0.4733 |
+| all | F1 | 0.5719 | 0.5870 |
+| **bridge** | **EM** | **0.4463** | **0.4380** ⬇ |
+| comparison | EM | 0.5172 | 0.6207 ⬆ |
+
+**Worse on the bridge questions it was built for** (net −1); the whole gain is
+on comparison questions (net +3). Costs 5.88 LLM calls and 44s median vs 1 call
+and ~2.5s — **18x** for +2 net questions at n=150.
+
+Decomposition compounds retrieval errors: on the 15 bridge questions it lost,
+SF recall also fell (0.933 → 0.867). A wrong sub-question sends retrieval where
+the answer is not. It only wins at 3 hops (0.500 vs 0.441). See ADR-0011.
 
 ## Phase 6 reranker fine-tune — MEASURED 2026-12-28
 

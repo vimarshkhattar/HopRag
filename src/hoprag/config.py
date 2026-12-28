@@ -95,6 +95,12 @@ class Settings(BaseSettings):
         else "cross-encoder/ms-marco-MiniLM-L-6-v2"
     )
     reranker_base: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+    # --- Agent (Phase 7) ---
+    # Hard cap on decomposition hops. HotpotQA questions are 2-hop by
+    # construction; 3 allows one recovery step without letting a confused
+    # agent spend the budget looping.
+    agent_max_hops: int = 3
     # Neo4j's vector index is HNSW -- approximate. Querying it for exactly
     # top_k explores too little of the graph and misses true neighbours:
     # measured sf_recall 0.680 at k=5 vs 0.740 for exact brute force over the
